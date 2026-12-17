@@ -22,6 +22,7 @@ PlainLang's code and its rule text are MIT-licensed (see LICENSE). The rules quo
 ## Ideas cited, not copied
 
 - Mailchimp Content Style Guide. Several rules follow its guidance, restated in this project's own words. The repo contains no Mailchimp text, so its CC BY-NC license does not apply.
+- Boki, "148 AI words, phrases, and writing patterns to avoid" (boki.io, 2026). Rules list the short stock phrases it flags. All examples are original.
 
 ## Quoted briefly for commentary
 

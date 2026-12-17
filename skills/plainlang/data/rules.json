@@ -691,15 +691,15 @@
    "category": "clarity",
    "name": "Avoid idioms and culture-bound references",
    "severity": "warn",
-   "dont": "Idioms that don't translate or that some readers won't know: back burner, ballpark, boil the ocean, ducks in a row, hit the ground running, move the goalposts, piece of cake, silver bullet, bite the bullet, in the weeds, drink from a firehose, home run, slam dunk, Hail Mary; and seasons or holidays as dates.",
-   "do": "Say the literal meaning: later, rough estimate, try to do everything, prepared, start quickly, change the requirements, easy, single fix, accept the cost, deep in the details.",
+   "dont": "Idioms that don't translate or that some readers won't know: back burner, ballpark, boil the ocean, ducks in a row, hit the ground running, move the goalposts, piece of cake, silver bullet, bite the bullet, in the weeds, drink from a firehose, home run, slam dunk, Hail Mary, under the hood, heavy lifting; and seasons or holidays as dates.",
+   "do": "Say the literal meaning: later, rough estimate, try to do everything, prepared, start quickly, change the requirements, easy, single fix, accept the cost, deep in the details. Name the mechanism instead of \"under the hood\", and the work instead of \"heavy lifting\".",
    "rationale": "Idioms fail for readers with limited English and in translation. Google's global-audience guide and 18F both rule them out.",
    "detect": [
     "Any listed idiom",
     "'this summer', 'by Thanksgiving' as a deadline"
    ],
    "patterns": [
-    "\\b(?:back\\s+burner|ballpark|boil(?:ing)?\\s+the\\s+ocean|ducks\\s+in\\s+a\\s+row|hit\\s+the\\s+ground\\s+running|mov(?:e|ing)\\s+the\\s+goal\\s?posts|piece\\s+of\\s+cake|silver\\s+bullet|bite\\s+the\\s+bullet|in\\s+the\\s+weeds|drink(?:ing)?\\s+from\\s+a\\s+fire\\s?hose|home\\s+run|slam\\s+dunk|hail\\s+mary|across\\s+the\\s+board|par\\s+for\\s+the\\s+course|ballpark\\s+figure)\\b",
+    "\\b(?:back\\s+burner|ballpark|boil(?:ing)?\\s+the\\s+ocean|ducks\\s+in\\s+a\\s+row|hit\\s+the\\s+ground\\s+running|mov(?:e|ing)\\s+the\\s+goal\\s?posts|piece\\s+of\\s+cake|silver\\s+bullet|bite\\s+the\\s+bullet|in\\s+the\\s+weeds|drink(?:ing)?\\s+from\\s+a\\s+fire\\s?hose|home\\s+run|slam\\s+dunk|hail\\s+mary|under\\s+the\\s+hood|heavy\\s+lifting|across\\s+the\\s+board|par\\s+for\\s+the\\s+course|ballpark\\s+figure)\\b",
     "\\b(?:by|before|after|this|next)\\s+(?:summer|winter|spring|fall|autumn|Thanksgiving|Christmas)\\b"
    ],
    "case_sensitive": false,
@@ -723,7 +723,7 @@
      "note": "Google: seasons differ by hemisphere."
     }
    ],
-   "source": "Google developer documentation style guide; 18F content guide; Orwell, Politics and the English Language (1946); Mailchimp Content Style Guide; Microsoft Writing Style Guide",
+   "source": "Google developer documentation style guide; 18F content guide; Orwell, Politics and the English Language (1946); Mailchimp Content Style Guide; Microsoft Writing Style Guide; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -1152,7 +1152,7 @@
    "category": "actors",
    "name": "Say who did it",
    "severity": "warn",
-   "dont": "Agentless passives for actions with a known actor: \"was updated\", \"were run\", \"mistakes were made\", \"it is believed that\".",
+   "dont": "Agentless passives for actions with a known actor: \"was updated\", \"were run\", \"mistakes were made\", \"it is believed that\", \"it was found that\".",
    "do": "Name the actor (I, you, the script, the team, commit a1b2c3) and put it first.",
    "rationale": "The passive hides whether Claude, the user, or a script made the change, and the reader needs that to trust the claim.",
    "detect": [
@@ -1163,7 +1163,7 @@
    "patterns": [
     "\\b(?:was|were|has been|have been|had been|is being|are being|got)\\s+(?:\\w+ly\\s+)?\\w+(?:ed|en)\\b(?!\\s+by\\b)",
     "\\b(?:was|were|has been|have been)\\s+(?:made|done|run|set|put|kept|left|sent|built|taken)\\b(?!\\s+by\\b)",
-    "\\bit\\s+is\\s+(?:believed|thought|considered|felt|known)\\s+that\\b",
+    "\\bit\\s+(?:is|was|has\\s+been)\\s+(?:believed|thought|considered|felt|known|found|shown|noted|observed|reported|suggested|argued)\\s+that\\b",
     "\\b(?:must|should|will|can|may|is|are)\\s+be\\s+(?:\\w+ly\\s+)?\\w+(?:ed|en)\\b(?!\\s+by\\b)",
     "\\b(?:is|are)\\s+(?:\\w+ly\\s+)?(?:needed|required)\\b(?!\\s+(?:to|by|for)\\b)"
    ],
@@ -1206,9 +1206,14 @@
      "bad": "Tests may be needed to find out what's wrong.",
      "better": "You may need a test to find out what's wrong.",
      "note": "Human-identified: HHS Health Literacy Online 2.6."
+    },
+    {
+     "bad": "It was found that most users skip the tutorial.",
+     "better": "Our March usage logs show that 70% of new users skip the tutorial.",
+     "note": ""
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GOV.UK style guide; Army Regulation 25-50 (BLUF); SEC Plain English Handbook (1998); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GOV.UK style guide; Army Regulation 25-50 (BLUF); SEC Plain English Handbook (1998); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -1600,7 +1605,7 @@
    "category": "words",
    "name": "Replace AI-marker words",
    "severity": "error",
-   "dont": "Words that mark text as machine-written even once (avoid-ai-writing Tier 1A): delve, tapestry, realm, paradigm, embark, beacon, testament to, robust, pivotal, underscore, meticulous, seamless, watershed moment, thriving, showcase, bustling, intricate, interplay, ever-evolving, enduring, daunting, landscape (metaphor), journey (metaphor), symphony/dance/orchestra of (metaphor), embrace (metaphor), load-bearing (metaphor). Also \"Additionally,\" to open a sentence.",
+   "dont": "Words that mark text as machine-written even once (avoid-ai-writing Tier 1A): delve, tapestry, realm, paradigm, embark, beacon, testament to, robust, pivotal, underscore, meticulous, seamless, watershed moment, thriving, showcase, bustling, intricate, interplay, ever-evolving, enduring, daunting, landscape (metaphor), journey (metaphor), symphony/dance/orchestra of (metaphor), embrace (metaphor), load-bearing (metaphor). Also \"Additionally,\" to open a sentence. Also \"the [industry] landscape\" (the fintech landscape, the AI landscape), \"a myriad of\", \"a plethora of\", \"embrace change\", and \"start your journey\".",
    "do": "Use the plain word (explore, area, start, shows, strong, important, careful, smooth, complex, lasting, hard), or replace the word with the fact that would justify it.",
    "rationale": "These words are over-represented in LLM output by large margins (Wikipedia's era lists; Antislop's measured frequency lists). Readers who know the list stop trusting the text at the first hit.",
    "detect": [
@@ -1614,7 +1619,10 @@
     "\\b(?:the\\s+)?(?:evolving|ever-changing|complex|competitive|current|digital)\\s+landscape\\b",
     "\\b(?:symphony|dance|orchestra|kaleidoscope)\\s+of\\b",
     "\\b(?:journey|embrac(?:e|es|ed|ing))\\s+(?:of|toward|towards|the\\s+(?:change|shift|future))\\b",
-    "\\bload-bearing\\s+(?!wall|beam|column|structure)\\w+"
+    "\\bload-bearing\\s+(?!wall|beam|column|structure)\\w+",
+    "\\bthe\\s+(?:AI|tech(?:nology)?|fintech|SaaS|market(?:ing)?|business|regulatory|media|security|cybersecurity|threat|startup|hiring|job|retail|healthcare|political|economic|content|software|data|investment|funding|SEO|e-?commerce)\\s+landscape\\b",
+    "\\ba\\s+(?:myriad|plethora)\\s+of\\b",
+    "\\bembrac(?:e|es|ed|ing)\\s+change\\b|\\b(?:start|begin|continue|kick\\s+off)\\s+your\\s+(?:[\\w-]+\\s+)?journey\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1640,9 +1648,14 @@
      "bad": "The report underscores the pivotal role of caching, a testament to meticulous engineering.",
      "better": "The report found caching cut page load time from 2.1 s to 0.6 s.",
      "note": ""
+    },
+    {
+     "bad": "The fintech landscape is crowded, with a myriad of budgeting apps.",
+     "better": "The App Store lists about 40 budgeting apps.",
+     "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Antislop (sam-paech)",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -1650,24 +1663,26 @@
    "category": "words",
    "name": "Cut business jargon",
    "severity": "error",
-   "dont": "Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings.",
+   "dont": "Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, single source of truth, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.",
    "do": "Use the plain verb or noun: follow up, contact, improve, easy wins, from now on, time, findings, explain, handle.",
    "rationale": "Jargon signals effort without content and often hides who will do what.",
    "detect": [
     "Any listed phrase"
    ],
    "patterns": [
-    "\\b(?:circle\\s+back|touch\\s+base|reach(?:ing)?\\s+out|move\\s+the\\s+needle|low-hanging\\s+fruit|going\\s+forward|moving\\s+forward|actionable\\s+insights?|best\\s+practices|value-add|deep\\s+dive|unpack(?:s|ed|ing)?|navigat(?:e|es|ing)\\s+(?:the\\s+)?(?:challenges?|complexit)|lean(?:s|ing)?\\s+into|doubl(?:e|ed|ing)\\s+down|game[- ]chang(?:er|ing)|paradigm\\s+shift|synerg(?:y|ies)|holistic(?:ally)?|on\\s+the\\s+same\\s+page|take\\s+it\\s+offline|at\\s+the\\s+end\\s+of\\s+the\\s+day|think\\s+outside\\s+the\\s+box|win-win)\\b",
+    "\\b(?:circle\\s+back|touch\\s+base|reach(?:ing)?\\s+out|move\\s+the\\s+needle|low-hanging\\s+fruit|going\\s+forward|moving\\s+forward|actionable\\s+insights?|best\\s+practices|value-add|deep\\s+dive|unpack(?:s|ed|ing)?|navigat(?:e|es|ed|ing)\\s+(?:the\\s+)?(?:challenges?|complexit(?:y|ies))|lean(?:s|ing)?\\s+into|doubl(?:e|ed|ing)\\s+down|game[- ]chang(?:er|ing)|paradigm\\s+shift|synerg(?:y|ies)|holistic(?:ally)?|on\\s+the\\s+same\\s+page|take\\s+it\\s+offline|at\\s+the\\s+end\\s+of\\s+the\\s+day|think\\s+outside\\s+the\\s+box|win-win)\\b",
     "\\b(?:no|have|don't\\s+have|the)\\s+bandwidth\\b",
     "\\b(?:share\\s+of\\s+wallet|capital[- ]light|operating\\s+model|key\\s+component|core\\s+purpose|value\\s+proposition|deliverables?|learnings)\\b",
-    "\\b(?:deliver(?:s|ed|ing)?\\s+(?:on\\s+)?(?:outcomes?|value|results?|change|priorities|objectives|our\\s+\\w+)|driv(?:e|es|ing)\\s+(?:growth|change|adoption|engagement|innovation|value)|tackl(?:e|es|ed|ing)\\s+(?:the\\s+)?(?:issue|problem|challenge)s?|progress(?:ing)?\\s+(?:the|this|our)\\s+\\w+|impact(?:s|ed|ing)?\\s+(?:the|our|your|their)\\b|liais(?:e|es|ed|ing)|incentiviz(?:e|es|ed|ing)|incentivis(?:e|es|ed|ing)|ring[- ]fenc(?:e|ed|ing)|one-stop\\s+shop|touchpoints?|thought\\s+leaders?(?:hip)?)\\b",
-    "\\b(?:blue[- ]sky\\s+thinking|push(?:ing)?\\s+the\\s+envelope|take\\s+it\\s+to\\s+the\\s+next\\s+level|bring\\s+(?:it\\s+)?to\\s+the\\s+table|core\\s+competenc(?:y|ies)|be\\s+proactive|client\\s+focus|there\\s+is\\s+no\\s+'?i'?\\s+in\\s+team)\\b",
-    "\\b(?:automagical(?:ly)?|rock\\s?stars?|ninjas?|unicorns?|crushing\\s+it|killing\\s+it|best[- ]in[- ]breed|rise\\s+and\\s+grind|disruptors?)\\b"
+    "\\b(?:deliver(?:s|ed|ing)?\\s+(?:on\\s+)?(?:outcomes?|value|results?|change|priorities|objectives|our\\s+\\w+)|driv(?:e|es|ing)\\s+(?:growth|change|adoption|engagement|innovation|value|results|impact|outcomes|success)|tackl(?:e|es|ed|ing)\\s+(?:the\\s+)?(?:issue|problem|challenge)s?|progress(?:ing)?\\s+(?:the|this|our)\\s+\\w+|impact(?:s|ed|ing)?\\s+(?:the|our|your|their)\\b|liais(?:e|es|ed|ing)|incentiviz(?:e|es|ed|ing)|incentivis(?:e|es|ed|ing)|ring[- ]fenc(?:e|ed|ing)|one-stop\\s+shop|touchpoints?|thought\\s+leaders?(?:hip)?)\\b",
+    "\\b(?:blue[- ]sky\\s+thinking|push(?:ing)?\\s+the\\s+envelope|tak(?:e|es|ing)\\s+(?:it|this|them|your\\s+[\\w-]+(?:\\s+[\\w-]+)?)\\s+to\\s+(?:the\\s+next\\s+level|new\\s+heights)|bring\\s+(?:it\\s+)?to\\s+the\\s+table|core\\s+competenc(?:y|ies)|be\\s+proactive|client\\s+focus|there\\s+is\\s+no\\s+'?i'?\\s+in\\s+team)\\b",
+    "\\b(?:automagical(?:ly)?|rock\\s?stars?|ninjas?|unicorns?|crushing\\s+it|killing\\s+it|best[- ]in[- ]breed|rise\\s+and\\s+grind|disruptors?)\\b",
+    "\\b(?:foster(?:s|ed|ing)?\\s+a\\s+culture\\s+of|streamlin(?:e|es|ed|ing)\\s+(?:your|our|the)\\s+workflows?|ahead\\s+of\\s+the\\s+curve|single\\s+source\\s+of\\s+truth|growth\\s+(?:engine|flywheel)|(?:our|your|their|its|a)\\s+north\\s+star|competitive\\s+edge|content\\s+ecosystem|achiev(?:e|es|ed|ing)\\s+sustainable\\s+growth)\\b",
+    "\\badd(?:s|ed|ing)?\\s+(?:real\\s+|more\\s+)?value(?=\\s+(?:for|to)\\s+(?:users|customers|clients|the\\s+business|our|your|their|everyone|people)\\b|[.!,])"
    ],
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "\"End-to-end\" is fine as a test type; \"bandwidth\" is fine for networks.",
+   "exceptions": "\"End-to-end\" is fine as a test type; \"bandwidth\" is fine for networks. \"Single source of truth\" is fine in a data-architecture doc that names the system and what it holds.",
    "examples": [
     {
      "bad": "Let's circle back on this going forward once we have bandwidth.",
@@ -1698,9 +1713,19 @@
      "bad": "provider collaboratives will be a key component in enabling ICSs to deliver their core purpose",
      "better": "groups of healthcare providers working together will help local health systems do their main job",
      "note": "Human-identified: Plain English Campaign Golden Bull, 2021 (NHS England). Rewrite paraphrases the Campaign's translation."
+    },
+    {
+     "bad": "Referrals are our growth engine and our north star.",
+     "better": "Referrals bring in 40% of new accounts, so we track them every week.",
+     "note": ""
+    },
+    {
+     "bad": "These templates streamline your workflow and add value for your team.",
+     "better": "These templates fill in the client name and due date, which saves about ten minutes per invoice.",
+     "note": ""
     }
    ],
-   "source": "Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); GOV.UK style guide; 18F content guide; Plain English Campaign; Plain English Campaign examples; Mailchimp Content Style Guide",
+   "source": "Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); GOV.UK style guide; 18F content guide; Plain English Campaign; Plain English Campaign examples; Mailchimp Content Style Guide; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -1796,7 +1821,7 @@
    "category": "words",
    "name": "Don't use promotional language",
    "severity": "error",
-   "dont": "Sales-brochure adjectives and puffery: nestled, breathtaking, stunning, rich history, world-class, best-in-class, cutting-edge, state-of-the-art, revolutionary, groundbreaking, comprehensive, mission-critical, empower.",
+   "dont": "Sales-brochure adjectives and puffery: nestled, breathtaking, stunning, rich history, world-class, best-in-class, cutting-edge, state-of-the-art, revolutionary, groundbreaking, comprehensive, mission-critical, empower, innovative, unmatched, must-have, all-in-one, revolutionize, supercharge, skyrocket. Also launch-copy phrases: \"unlock the power of\", \"harness the power of\", \"elevate your [X]\", \"a vibrant community\", \"guaranteed results\", \"the ultimate guide\", \"simple yet powerful\", \"in just a few clicks\", and \"it's never been easier\".",
    "do": "Describe the thing plainly, and give the specific fact that would earn the adjective.",
    "rationale": "Puffery replaces specific facts with generic praise. The subject gets louder and blurrier at the same time. In Nielsen and Morkes's 1997 study, an objective rewrite of promotional web text scored 27% better on overall usability (only the satisfaction gain was statistically significant). A Sun customer in the same research put it plainly: they wanted fact, not platitudes.",
    "detect": [
@@ -1804,7 +1829,8 @@
     "'innovative' and other evaluation words are counted by WORD-13"
    ],
    "patterns": [
-    "\\b(?:nestled|breathtaking|stunning|rich\\s+(?:history|heritage)|world-class|best-in-class|cutting-edge|state-of-the-art|revolutionary|groundbreaking|comprehensive|mission-critical|unparalleled|second\\s+to\\s+none)\\b"
+    "\\b(?:nestled|breathtaking|stunning|rich\\s+(?:history|heritage)|world-class|best-in-class|cutting-edge|state-of-the-art|revolutionary|groundbreaking|comprehensive|mission-critical|unparalleled|unmatched|unrivall?ed|second\\s+to\\s+none|innovative|must-have|all-in-one|revolutioniz(?:e|es|ed|ing)|supercharg(?:e|es|ed|ing)|skyrocket(?:s|ed|ing)?)\\b",
+    "\\b(?:vibrant\\s+(?:community|culture|ecosystem|city|scene|neighbou?rhood|hub)|(?:unlock(?:s|ed|ing)?|harness(?:es|ed|ing)?|unleash(?:es|ed|ing)?)\\s+the\\s+(?:full\\s+)?power\\s+of|elevat(?:e|es|ing)\\s+your|guaranteed\\s+results|the\\s+ultimate\\s+(?:guide|resource|checklist|toolkit)|simple\\s+(?:yet|but)\\s+powerful|in\\s+(?:just\\s+)?a\\s+few\\s+(?:clicks|taps)|(?:it'?s|it\\s+has)\\s+never\\s+been\\s+easier)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1825,9 +1851,19 @@
      "bad": "An innovative, best-in-class approach to caching.",
      "better": "A caching layer that cut database reads by 70%.",
      "note": ""
+    },
+    {
+     "bad": "Unlock the power of your data with our innovative all-in-one dashboard.",
+     "better": "The dashboard shows sales, refunds, and stock levels on one screen.",
+     "note": ""
+    },
+    {
+     "bad": "It's never been easier to launch a store in just a few clicks.",
+     "better": "Setting up a store takes about 15 minutes.",
+     "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); Nielsen & Morkes, NN/g (1997)",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); Nielsen & Morkes, NN/g (1997); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -1888,7 +1924,7 @@
    "category": "words",
    "name": "Watch for clusters of AI-favored verbs and adjectives",
    "severity": "warn",
-   "dont": "Two or more of these in one paragraph (avoid-ai-writing Tier 2): harness, navigate, foster, elevate, unleash, streamline, bolster, spearhead, resonate with, revolutionize, underpin, nuanced, crucial, vital, multifaceted, ecosystem (metaphor), myriad, plethora, encompass, catalyze, reimagine, galvanize, augment, cultivate, illuminate, elucidate, juxtapose, transformative, cornerstone, paramount, poised to, burgeoning, nascent, quintessential, overarching, quietly, garner, align with, highlight (verb), enhance, tailored, newfound.",
+   "dont": "Two or more of these in one paragraph (avoid-ai-writing Tier 2): harness, navigate, foster, elevate, unleash, streamline, bolster, spearhead, resonate with, underpin, nuanced, crucial, vital, multifaceted, ecosystem (metaphor), myriad, plethora, encompass, catalyze, reimagine, galvanize, augment, cultivate, illuminate, elucidate, juxtapose, transformative, cornerstone, paramount, poised to, burgeoning, nascent, quintessential, overarching, quietly, garner, align with, highlight (verb), enhance, tailored, newfound.",
    "do": "Keep one if it's the right word. Replace the rest with plain verbs (use, handle, support, improve, lead, simplify) or with the specific fact.",
    "rationale": "Any one of these is normal English. Several together are a strong statistical tell, and they usually stand in for specifics.",
    "detect": [
@@ -1896,7 +1932,7 @@
     "'quietly' as an intensifier ('quietly became the standard') counts"
    ],
    "patterns": [
-    "\\b(?:harness(?:es|ed|ing)?|navigat(?:e|es|ed|ing)|foster(?:s|ed|ing)?|elevat(?:e|es|ed|ing)|unleash(?:es|ed|ing)?|streamlin(?:e|es|ed|ing)|bolster(?:s|ed|ing)?|spearhead(?:s|ed|ing)?|resonat(?:e|es|ed|ing)\\s+with|revolutioniz(?:e|es|ed|ing)|underpin(?:s|ned|ning|nings)?|nuanced|crucial(?:ly)?|vital|multifaceted|ecosystems?|myriad|plethora|encompass(?:es|ed|ing)?|catalyz(?:e|es|ed|ing)|reimagin(?:e|es|ed|ing)|galvaniz(?:e|es|ed|ing)|augment(?:s|ed|ing)?|cultivat(?:e|es|ed|ing)|illuminat(?:e|es|ed|ing)|elucidat(?:e|es|ed|ing)|juxtapos(?:e|es|ed|ing)|transformative|cornerstone|paramount|poised\\s+to|burgeoning|nascent|quintessential|overarching|quietly|garner(?:s|ed|ing)?|align(?:s|ed)?\\s+with|enhanc(?:e|es|ed|ing|ement)|tailored|newfound)\\b",
+    "\\b(?:harness(?:es|ed|ing)?|navigat(?:e|es|ed|ing)|foster(?:s|ed|ing)?|elevat(?:e|es|ed|ing)|unleash(?:es|ed|ing)?|streamlin(?:e|es|ed|ing)|bolster(?:s|ed|ing)?|spearhead(?:s|ed|ing)?|resonat(?:e|es|ed|ing)\\s+with|underpin(?:s|ned|ning|nings)?|nuanced|crucial(?:ly)?|vital|multifaceted|ecosystems?|myriad|plethora|encompass(?:es|ed|ing)?|catalyz(?:e|es|ed|ing)|reimagin(?:e|es|ed|ing)|galvaniz(?:e|es|ed|ing)|augment(?:s|ed|ing)?|cultivat(?:e|es|ed|ing)|illuminat(?:e|es|ed|ing)|elucidat(?:e|es|ed|ing)|juxtapos(?:e|es|ed|ing)|transformative|cornerstone|paramount|poised\\s+to|burgeoning|nascent|quintessential|overarching|quietly|garner(?:s|ed|ing)?|align(?:s|ed)?\\s+with|enhanc(?:e|es|ed|ing|ement)|tailored|newfound)\\b",
     "\\bhighlight(?:s|ed|ing)\\s+(?:the|its|their|how|a|an)\\b"
    ],
    "case_sensitive": false,
@@ -1963,14 +1999,14 @@
    "category": "words",
    "name": "Replace slogans with behavior",
    "severity": "error",
-   "dont": "Dev-blog and launch-copy slogans: zero config, it just works, batteries included, blazing fast, lightning fast, developer-friendly, out of the box, effortless, frictionless, plug and play, next-generation, enterprise-grade, production-ready (unqualified).",
+   "dont": "Dev-blog and launch-copy slogans: zero config, it just works, batteries included, blazing fast, lightning fast, developer-friendly, out of the box, effortless, frictionless, plug and play, next-generation, next-level, future-proof, enterprise-grade, production-ready (unqualified).",
    "do": "Name the concrete behavior: what the user does, how long it takes, what the number is.",
    "rationale": "Slogans are claims the reader can't check. The specific behavior is shorter to verify and more convincing.",
    "detect": [
     "Any listed slogan without a measurement or concrete step next to it"
    ],
    "patterns": [
-    "\\b(?:zero[- ]config(?:uration)?|it\\s+just\\s+works|batteries[- ]included|blazing(?:ly)?[- ]fast|lightning[- ]fast|developer-friendly|out\\s+of\\s+the\\s+box|effortless(?:ly)?|frictionless|plug[- ]and[- ]play|next-gen(?:eration)?|enterprise-grade)\\b"
+    "\\b(?:zero[- ]config(?:uration)?|it\\s+just\\s+works|batteries[- ]included|blazing(?:ly)?[- ]fast|lightning[- ]fast|developer-friendly|out\\s+of\\s+the\\s+box|effortless(?:ly)?|frictionless|plug[- ]and[- ]play|next-gen(?:eration)?|next-level|future-proof(?:ed|ing)?|enterprise-grade)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1991,9 +2027,14 @@
      "bad": "Effortless, frictionless onboarding.",
      "better": "New users can import their data from a CSV in one step.",
      "note": ""
+    },
+    {
+     "bad": "Future-proof your stack with next-level monitoring.",
+     "better": "The monitor alerts you when disk use passes 80%, before the database stops accepting writes.",
+     "note": ""
     }
    ],
-   "source": "avoid-ai-writing (conorbronsdon)",
+   "source": "avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2001,7 +2042,7 @@
    "category": "templates",
    "name": "State the point without a contrast setup",
    "severity": "error",
-   "dont": "Negative parallelisms and reversals: \"It's not X, it's Y\", \"not just X but also Y\", \"X isn't the problem. Y is.\", \"The question isn't X. It's Y.\", \"Y rather than X\", and negative listing (\"Not a X. Not a Y. A Z.\").",
+   "dont": "Negative parallelisms and reversals: \"It's not X, it's Y\", \"not just X but also Y\", \"X isn't the problem. Y is.\", \"The question isn't X. It's Y.\", \"Y rather than X\", and negative listing (\"Not a X. Not a Y. A Z.\"). Also \"Not X. Just Y.\", \"X is no longer a luxury. It's a necessity.\", \"Less X, more Y\", and \"X is more than just Y\".",
    "do": "State Y directly. Mention X only if the reader actually believes X and needs correcting, and then name who believes it.",
    "rationale": "The construction argues with a claim nobody made. It's one of the most recognized AI tells.",
    "detect": [
@@ -2020,7 +2061,11 @@
     ",?\\s+rather\\s+than\\s+(?:a|an|the|simply|just)\\b",
     "(?:^|[.!?]\\s+)Rather\\s+than\\b",
     "(?:^|[.!?]\\s+)No\\s+[\\w-]+(?:\\s[\\w-]+)?\\.\\s+No\\s+[\\w-]+(?:\\s[\\w-]+)?\\.",
-    "\\bnot\\s+[^.!?]{3,60}\\s+but\\b"
+    "\\bnot\\s+[^.!?]{3,60}\\s+but\\b",
+    "(?:^|[.!?]\\s+)Not\\s+[^.!?\\n]{1,40}\\.\\s+Just\\s",
+    "\\bno\\s+longer\\s+(?:a|an|just\\s+a)\\s+[\\w-]+(?:\\s[\\w-]+)?[.,;]\\s+(?:it'?s|it\\s+is|they'?re|they\\s+are)\\b",
+    "(?:^|[.!?]\\s+)Less\\s+[\\w-]+(?:\\s[\\w-]+)?,\\s+more\\s+[\\w-]+",
+    "\\b(?:is|are)\\s+(?:so\\s+)?(?:much\\s+)?more\\s+than\\s+just\\b|\\b(?:is|are)\\s+so\\s+much\\s+more\\s+than\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2051,9 +2096,19 @@
      "bad": "No setup. No config. No headaches. Just results.",
      "better": "It runs with the defaults in your package.json.",
      "note": "Negation chain."
+    },
+    {
+     "bad": "Backups are no longer a luxury. They're a necessity.",
+     "better": "Without a backup, one failed disk can erase a year of invoices.",
+     "note": ""
+    },
+    {
+     "bad": "Less busywork, more selling.",
+     "better": "The CRM logs calls automatically, so reps spend less time on data entry.",
+     "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); zonderlabs.com/slop + x.com/zhizdev thread; avoid-ai-writing (conorbronsdon); Antislop (sam-paech))",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); zonderlabs.com/slop + x.com/zhizdev thread; avoid-ai-writing (conorbronsdon); Antislop (sam-paech)); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2146,7 +2201,7 @@
    "category": "templates",
    "name": "Make the point instead of setting it up",
    "severity": "error",
-   "dont": "Rhetorical setups: \"What if...?\" reframes, questions answered in the next sentence, \"Think about it:\", \"Here's what I mean:\", colon-then-reveal (\"The fix is simple:\"), pseudo-clefts (\"What makes this hard is...\").",
+   "dont": "Rhetorical setups: \"What if...?\" reframes, questions answered in the next sentence, \"Think about it:\", \"Here's what I mean:\", colon-then-reveal (\"The fix is simple:\"), pseudo-clefts (\"What makes this hard is...\"). Also \"What sets X apart is...\".",
    "do": "Say the point first, in the subject-verb order of a normal sentence.",
    "rationale": "Setups delay the point and announce insight instead of delivering it.",
    "detect": [
@@ -2161,7 +2216,8 @@
     "(?:^|[.!?]\\s+)What\\s+(?:makes|matters|this\\s+means|I\\s+(?:found|mean))\\b[^.?]*\\bis\\b",
     "\\b(?:is|was)\\s+(?:simple|easy|clear|obvious)\\s*:",
     "(?:^|[.!?]\\s+)(?:Think about it|Here'?s what I mean|What if)\\b",
-    "\\?\\s+[A-Z][^.?!\\n]{3,80}\\?\\s"
+    "\\?\\s+[A-Z][^.?!\\n]{3,80}\\?\\s",
+    "(?:^|[.!?]\\s+)What\\s+sets\\s+[^.?]{1,40}\\s+apart\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2192,9 +2248,14 @@
      "bad": "Why does this happen? What can we do about it? The answer is simple.",
      "better": "It happens because the cache key ignores the locale. Add the locale to the key.",
      "note": "Stacked questions."
+    },
+    {
+     "bad": "What sets our editor apart is offline mode.",
+     "better": "The editor works offline and syncs when you reconnect.",
+     "note": ""
     }
    ],
-   "source": "stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov)",
+   "source": "stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2240,7 +2301,7 @@
    "category": "templates",
    "name": "Don't inflate significance",
    "severity": "error",
-   "dont": "Claims of importance without the specific thing: \"marks a pivotal moment\", \"a testament to\", \"plays a vital role\", \"sets the stage for\", \"represents a shift\", \"evolving landscape\", \"This matters because\", \"The implications are significant\", \"The stakes are high\".",
+   "dont": "Claims of importance without the specific thing: \"marks a pivotal moment\", \"a testament to\", \"plays a vital role\", \"sets the stage for\", \"represents a shift\", \"evolving landscape\", \"This matters because\", \"The implications are significant\", \"The stakes are high\". Also \"now more than ever\", \"more important than ever\", and \"getting this wrong could be disastrous\".",
    "do": "Name the specific consequence, or cut the sentence.",
    "rationale": "Inflation replaces a fact with a generic claim that could apply to anything. Readers learn to skip it.",
    "detect": [
@@ -2256,7 +2317,9 @@
     "\\bThe\\s+(?:implications|stakes|consequences|reasons)\\s+(?:are|is)\\s+(?:significant|high|real|structural|profound)\\b",
     "(?:^|[.!?]\\s+)This\\s+(?:matters|is\\s+important)\\s+because\\b",
     "\\bindelible\\s+mark\\b|\\bdeeply\\s+rooted\\b|\\bfocal\\s+point\\b",
-    "\\b(?:worth\\s+(?:reading|a\\s+read|your\\s+time|a\\s+look)|a\\s+must[- ]read)\\b"
+    "\\b(?:worth\\s+(?:reading|a\\s+read|your\\s+time|a\\s+look)|a\\s+must[- ]read)\\b",
+    "\\b(?:now\\s+more\\s+than\\s+ever|more\\s+(?:important|critical|crucial|essential|relevant|urgent)\\s+than\\s+ever)\\b",
+    "\\b(?:could|can|would|will)\\s+be\\s+(?:disastrous|catastrophic|devastating)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2282,9 +2345,14 @@
      "bad": "This matters because users depend on it.",
      "better": "About 2,000 users run this export every Monday.",
      "note": ""
+    },
+    {
+     "bad": "Data privacy is more important than ever, and a breach could be disastrous.",
+     "better": "A breach would expose 12,000 customer addresses, and the law requires a report within 72 hours.",
+     "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); avoid-ai-writing (conorbronsdon)",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2292,14 +2360,15 @@
    "category": "templates",
    "name": "No false ranges",
    "severity": "warn",
-   "dont": "\"From X to Y\" where X and Y aren't ends of a real scale: \"from startups to enterprises\", \"from bug fixes to new features\", \"from the boardroom to the break room\".",
+   "dont": "\"From X to Y\" where X and Y aren't ends of a real scale: \"from startups to enterprises\", \"from bug fixes to new features\", \"from the boardroom to the break room\". Also \"Whether you're a beginner or a seasoned pro\", which writes to everyone and so to no one.",
    "do": "List the actual items, or give the real range with numbers.",
    "rationale": "A false range suggests coverage of everything in between, which usually isn't true.",
    "detect": [
     "'from [noun] to [noun]' where the nouns are categories, not points on a scale"
    ],
    "patterns": [
-    "\\bfrom\\s+(?:[a-z]+\\s+){0,2}[a-z]+s?\\s+to\\s+(?:[a-z]+\\s+){0,2}[a-z]+s?\\b"
+    "\\bfrom\\s+(?:[a-z]+\\s+){0,2}[a-z]+s?\\s+to\\s+(?:[a-z]+\\s+){0,2}[a-z]+s?\\b",
+    "\\bwhether\\s+you'?re\\s+(?:a|an)\\s+[\\w-]+(?:\\s[\\w-]+)?\\s+or\\s+(?:a|an)\\s+[\\w-]+"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2320,9 +2389,14 @@
      "bad": "This guide takes you from beginner to expert.",
      "better": "This guide covers setup, the core API, and deployment.",
      "note": ""
+    },
+    {
+     "bad": "Whether you're a beginner or a seasoned pro, this course has something for you.",
+     "better": "This course is for people who have built a website or two and want to learn JavaScript.",
+     "note": ""
     }
    ],
-   "source": "Humanizer (blader/humanizer)",
+   "source": "Humanizer (blader/humanizer); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2330,7 +2404,7 @@
    "category": "templates",
    "name": "End with a specific fact or next step",
    "severity": "error",
-   "dont": "Formulaic endings: \"Despite these challenges, X continues to thrive\", \"The future looks bright\", \"Exciting times ahead\", \"In conclusion\", outline sections like \"Challenges and Future Outlook\".",
+   "dont": "Formulaic endings: \"Despite these challenges, X continues to thrive\", \"The future looks bright\", \"Exciting times ahead\", \"In conclusion\", outline sections like \"Challenges and Future Outlook\". Also \"To sum up\", \"To conclude\", \"The future of [X] is bright\", \"The possibilities are endless\", \"By following these steps, you can...\", and calls to action like \"So what are you waiting for?\" and \"Don't miss out\".",
    "do": "End on the last useful fact, the open question, or the concrete next step. Stop when you're done.",
    "rationale": "Generic conclusions restate nothing specific and signal that the writer ran out of content.",
    "detect": [
@@ -2340,9 +2414,11 @@
    ],
    "patterns": [
     "\\bDespite\\s+(?:its|these|the|their)\\s+[^.]{0,40}challenges\\b",
-    "\\b(?:the\\s+future\\s+(?:looks|is)\\s+bright|exciting\\s+times|only\\s+time\\s+will\\s+tell|remains\\s+to\\s+be\\s+seen|continues\\s+to\\s+thrive)\\b",
-    "(?:^|\\n)\\s*(?:In\\s+conclusion|In\\s+summary|Overall),",
-    "\\bFuture\\s+(?:Outlook|Prospects)\\b|\\bChallenges\\s+and\\s+\\w+"
+    "\\b(?:the\\s+future(?:\\s+of\\s+[\\w-]+(?:\\s+[\\w-]+){0,2})?\\s+(?:looks|is)\\s+bright|exciting\\s+times|only\\s+time\\s+will\\s+tell|remains\\s+to\\s+be\\s+seen|continues\\s+to\\s+thrive)\\b",
+    "(?:^|\\n)\\s*Overall,",
+    "\\bFuture\\s+(?:Outlook|Prospects)\\b|\\bChallenges\\s+and\\s+\\w+",
+    "(?:^|\\n|[.!?]\\s+)(?:In\\s+conclusion|In\\s+summary|To\\s+conclude|To\\s+sum\\s+up|To\\s+summari[sz]e),",
+    "\\b(?:the\\s+possibilities\\s+are\\s+endless|so\\s+what\\s+are\\s+you\\s+waiting\\s+for|don'?t\\s+miss\\s+out|by\\s+following\\s+these\\s+(?:steps|tips|strategies|best\\s+practices),\\s+you)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2363,9 +2439,14 @@
      "bad": "Only time will tell whether the fix holds.",
      "better": "I'll check the error rate tomorrow morning. If it's above 0.1%, I'll roll back.",
      "note": ""
+    },
+    {
+     "bad": "To sum up, the possibilities are endless. So what are you waiting for?",
+     "better": "Start with the free plan. It covers one user and 100 invoices a month.",
+     "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2373,7 +2454,7 @@
    "category": "templates",
    "name": "No hooks or launch-copy openers",
    "severity": "error",
-   "dont": "Attention hooks and ad copy: \"Imagine a world where...\", \"Picture this:\", \"The catch?\", \"Plot twist:\", \"Spoiler:\", \"Here's the kicker\", \"Meet X, your new favorite...\", \"But what does this mean for developers?\", \"N things you need to know\", \"This one is worth your time\".",
+   "dont": "Attention hooks and ad copy: \"Imagine a world where...\", \"Picture this:\", \"The catch?\", \"Plot twist:\", \"Spoiler:\", \"Here's the kicker\", \"Meet X, your new favorite...\", \"But what does this mean for developers?\", \"N things you need to know\", \"This one is worth your time\". Also \"Have you ever wondered...?\", \"Gone are the days of...\", \"Look no further\", \"The result?\", \"The best part?\", \"We're excited to announce...\", \"Struggling with X? You're not alone.\", and \"The world of X can be overwhelming\".",
    "do": "Open with the fact or the news. End with the last useful fact.",
    "rationale": "Hooks promise a payoff the text then has to deliver, and in technical writing the reader already chose to read.",
    "detect": [
@@ -2381,10 +2462,13 @@
     "Rhetorical question that introduces the next section"
    ],
    "patterns": [
-    "(?:^|[.!?]\\s+)(?:Imagine\\s+(?:a\\s+world|if)\\b|Picture\\s+this\\b|The\\s+catch\\?|Plot\\s+twist\\b|Spoiler(?:\\s+alert)?\\b|Here'?s\\s+the\\s+kicker\\b|Meet\\s+\\w+,)",
+    "(?:^|[.!?]\\s+)(?:Imagine\\s+(?:a\\s+world|if)\\b|Picture\\s+this\\b|The\\s+catch\\?|Plot\\s+twist\\b|Spoiler(?:\\s+alert)?\\b|Here'?s\\s+the\\s+kicker\\b|Meet\\s+\\w+,|Have\\s+you\\s+ever\\s+wondered\\b|Gone\\s+are\\s+the\\s+days\\b|Look\\s+no\\s+further\\b|The\\s+(?:result|best\\s+part|secret|twist)\\?)",
     "\\bBut\\s+what\\s+does\\s+(?:this|that|it)\\s+(?:mean|look\\s+like)\\s+for\\b",
     "\\b(?:is|are)\\s+worth\\s+(?:your\\s+time|a\\s+read|reading|a\\s+look)\\b",
-    "(?:^|\\n)\\s*(?:\\d+|Three|Four|Five|Seven|Ten)\\s+things\\s+(?:you\\s+need\\s+to|to)\\s+know\\b"
+    "(?:^|\\n)\\s*(?:\\d+|Three|Four|Five|Seven|Ten)\\s+things\\s+(?:you\\s+need\\s+to|to)\\s+know\\b",
+    "\\b(?:we'?re|we\\s+are|I'?m|I\\s+am)\\s+(?:so\\s+|very\\s+)?(?:excited|thrilled|delighted|proud|pleased)\\s+to\\s+(?:announce|share|introduce|unveil|launch)\\b",
+    "\\?\\s+You'?re\\s+not\\s+alone\\b",
+    "\\bThe\\s+world\\s+of\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+(?:can\\s+be|is)\\s+(?:overwhelming|confusing|intimidating)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2405,9 +2489,19 @@
      "bad": "But what does this mean for developers? Plot twist: you don't need to change anything.",
      "better": "Existing code keeps working without changes.",
      "note": ""
+    },
+    {
+     "bad": "We're excited to announce our new mobile app. Gone are the days of paper receipts.",
+     "better": "Our mobile app is out today. It scans receipts and files each one under the right expense.",
+     "note": ""
+    },
+    {
+     "bad": "Struggling with late payments? You're not alone.",
+     "better": "Send a reminder three days before each invoice is due.",
+     "note": ""
     }
    ],
-   "source": "avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup)",
+   "source": "avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2415,7 +2509,7 @@
    "category": "templates",
    "name": "No false concessions or invented crowds",
    "severity": "error",
-   "dont": "Concessions that stage balance without content (\"While X is impressive, Y remains a challenge\"), and contrasts against an imagined lagging group (\"while everyone else was still debating\", \"unlike most tools\", \"most people don't realize\").",
+   "dont": "Concessions that stage balance without content (\"While X is impressive, Y remains a challenge\"), and contrasts against an imagined lagging group (\"while everyone else was still debating\", \"unlike most tools\", \"most people don't realize\"). Also appeals to what \"we all know\" or \"everyone knows\".",
    "do": "State the specific limitation, or name the real competitor and the real difference.",
    "rationale": "The concession and the crowd are both invented to make the claim feel earned.",
    "detect": [
@@ -2424,7 +2518,8 @@
    ],
    "patterns": [
     "(?:^|[.!?]\\s+)While\\s+[^.]{3,60}\\s+(?:is|are|was|were)\\s+(?:impressive|promising|exciting|powerful|useful|great|valuable)[^.]*,\\s+[^.]*\\b(?:remains?|still)\\b",
-    "\\b(?:while|as)\\s+everyone\\s+else\\b|\\bunlike\\s+most\\s+(?:tools|teams|companies|people|developers)\\b|\\bmost\\s+people\\s+(?:don'?t|do\\s+not)\\s+(?:realize|know)\\b"
+    "\\b(?:while|as)\\s+everyone\\s+else\\b|\\bunlike\\s+most\\s+(?:tools|teams|companies|people|developers)\\b|\\bmost\\s+people\\s+(?:don'?t|do\\s+not)\\s+(?:realize|know)\\b",
+    "\\b(?:we\\s+all\\s+know|everyone\\s+knows)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2445,9 +2540,14 @@
      "bad": "Unlike most tools, it respects your privacy.",
      "better": "It stores nothing on our servers. Unlike Grammarly, it runs entirely offline.",
      "note": ""
+    },
+    {
+     "bad": "As marketers, we all know that subject lines matter.",
+     "better": "In our last test, a shorter subject line raised opens from 21% to 26%.",
+     "note": ""
     }
    ],
-   "source": "avoid-ai-writing (conorbronsdon)",
+   "source": "avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2455,7 +2555,7 @@
    "category": "filler",
    "name": "Delete throat-clearing and announcements",
    "severity": "error",
-   "dont": "Openers and labels that announce content instead of giving it: \"Here's the thing:\", \"Here's what I found\", \"The short version:\", \"Let me be clear\", \"It turns out\", \"Let me walk you through\", \"In this section, we'll\", \"Let's dive in\", \"Done:\".",
+   "dont": "Openers and labels that announce content instead of giving it: \"Here's the thing:\", \"Here's what I found\", \"The short version:\", \"Let me be clear\", \"It turns out\", \"Let me walk you through\", \"In this section, we'll\", \"Let's dive in\", \"Done:\". Also \"It's worth mentioning\", \"It goes without saying\", \"Let's face it\", \"Before we get started\", \"In this article, we'll...\", \"The bottom line is\", and a \"Key takeaways\" section that repeats the headings.",
    "do": "Start with the content itself.",
    "rationale": "Announcements cost reading time and push the point further down. Pinker calls this metadiscourse: signposting the text instead of writing it.",
    "detect": [
@@ -2463,8 +2563,9 @@
     "'Here's what/why/the' constructions"
    ],
    "patterns": [
-    "(?:^|\\n|[.!?]\\s+)(?:Here'?s\\s+(?:the\\s+(?:thing|key|catch|deal|kicker)|what|why|how)|What this (?:settles|means)|The short version|Bottom line|Key (?:insight|takeaway)|TL;DR|Short answer|Let me (?:be clear|explain|walk you through)|It turns out|The truth is|The reality is|Let'?s dive in|In this section)\\b",
-    "\\b(?:it'?s worth noting(?: that)?|it'?s important to note(?: that)?|needless to say|as we'?ll see)\\b"
+    "(?:^|\\n|[.!?]\\s+)(?:Here'?s\\s+(?:the\\s+(?:thing|key|catch|deal|kicker)|what|why|how)|What this (?:settles|means)|The short version|Bottom line|Key\\s+(?:insights?|takeaways?)|TL;DR|Short answer|Let me (?:be clear|explain|walk you through)|It turns out|The truth is|The reality is|Let'?s\\s+dive\\s+in(?:to)?|In\\s+this\\s+(?:section|article|post|guide|tutorial|piece)|Let'?s\\s+face\\s+it|Before\\s+we\\s+(?:get\\s+started|begin|dive\\s+in)|Without\\s+further\\s+ado|The\\s+bottom\\s+line\\s+is)\\b",
+    "\\b(?:it(?:'?s|\\s+is)\\s+worth\\s+(?:noting|mentioning)(?:\\s+that)?|it(?:'?s|\\s+is)\\s+important\\s+to\\s+note(?:\\s+that)?|needless\\s+to\\s+say|it\\s+goes\\s+without\\s+saying(?:\\s+that)?|as\\s+we'?ll\\s+see)\\b",
+    "(?:^|\\n)#{1,6}\\s+Key\\s+takeaways?\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2490,9 +2591,14 @@
      "bad": "Let's dive in! There are three ways to configure this.",
      "better": "You can configure this in the CLI, in config.toml, or with environment variables.",
      "note": ""
+    },
+    {
+     "bad": "It goes without saying that backups matter. Let's face it: most teams skip them.",
+     "better": "Four of the six teams we audited had no tested backup.",
+     "note": ""
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Humanizer (blader/humanizer); Pinker, The Sense of Style (2014)",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2500,7 +2606,7 @@
    "category": "filler",
    "name": "No chatbot openers or sign-offs",
    "severity": "error",
-   "dont": "Service-desk phrases: \"Certainly!\", \"Of course!\", \"Absolutely!\", \"I hope this helps!\", \"Let me know if you have any questions\", \"Would you like me to...?\", \"Is there anything else?\", \"Happy coding!\".",
+   "dont": "Service-desk phrases: \"Certainly!\", \"Of course!\", \"Absolutely!\", \"I hope this helps!\", \"Let me know if you have any questions\", \"Would you like me to...?\", \"Is there anything else?\", \"Happy coding!\", \"Happy writing!\".",
    "do": "Start with the answer. End when the content ends. Offer a next step only when it is specific and likely wanted.",
    "rationale": "These phrases are the clearest marker of chatbot text and carry no content.",
    "detect": [
@@ -2509,7 +2615,7 @@
    ],
    "patterns": [
     "(?:^|\\n)\\s*(?:Certainly|Of course|Absolutely|Sure thing|Great|Happy to help)[!,.]",
-    "\\b(?:I\\s+hope\\s+(?:this|that)\\s+helps|let\\s+me\\s+know\\s+if\\s+(?:you\\s+have|there'?s|you\\s+need)|is\\s+there\\s+anything\\s+else|happy\\s+coding|feel\\s+free\\s+to)\\b",
+    "\\b(?:I\\s+hope\\s+(?:this|that)\\s+helps|let\\s+me\\s+know\\s+if\\s+(?:you\\s+have|there'?s|you\\s+need)|is\\s+there\\s+anything\\s+else|happy\\s+(?:coding|writing|reading|learning|building|hacking|selling|shipping)|feel\\s+free\\s+to)\\b",
     "\\bWould\\s+you\\s+like\\s+me\\s+to\\b"
    ],
    "case_sensitive": false,
@@ -2533,7 +2639,7 @@
      "note": ""
     }
    ],
-   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); no-ai-slop (realrossmanngroup)",
+   "source": "Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); no-ai-slop (realrossmanngroup); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2583,7 +2689,7 @@
    "category": "filler",
    "name": "Hedge once, specifically",
    "severity": "error",
-   "dont": "Stacked qualifiers and reflexive caution: \"could potentially possibly\", \"it may be worth considering\", \"it seems like it might\", \"generally speaking, in most cases\".",
+   "dont": "Stacked qualifiers and reflexive caution: \"could potentially possibly\", \"it may be worth considering\", \"it seems like it might\", \"generally speaking, in most cases\". Also \"it could be argued that\" and \"it may be the case that\".",
    "do": "Use one qualifier where real uncertainty exists, and say what it depends on. Otherwise state the claim.",
    "rationale": "Stacked hedges hide how sure you are. One precise hedge tells the reader what to check. Pinker calls reflexive qualifiers ('somewhat', 'relatively', 'apparently') soggy apologies; keep a hedge only where you'd defend it.",
    "detect": [
@@ -2595,7 +2701,8 @@
     "\\b(?:it\\s+)?(?:may|might)\\s+be\\s+worth\\s+(?:considering|noting|exploring)\\b",
     "\\b(?:might|may)\\s+want\\s+to\\s+consider\\b",
     "\\b(?:seems|appears)\\s+(?:like\\s+it\\s+)?(?:might|may|could)\\b",
-    "\\bgenerally\\s+speaking\\b"
+    "\\bgenerally\\s+speaking\\b",
+    "\\bit\\s+could\\s+be\\s+argued\\s+that\\b|\\bit\\s+(?:may|might)\\s+(?:well\\s+)?be\\s+the\\s+case\\s+that\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2616,9 +2723,14 @@
      "bad": "It seems like it might be a race condition.",
      "better": "It's probably a race condition: it fails only with 4+ workers. I haven't confirmed it yet.",
      "note": ""
+    },
+    {
+     "bad": "It could be argued that the old plan was cheaper.",
+     "better": "The old plan was cheaper for teams under five people.",
+     "note": ""
     }
    ],
-   "source": "Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); CDC Clear Communication Index",
+   "source": "Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); CDC Clear Communication Index; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2714,7 +2826,7 @@
    "category": "filler",
    "name": "Cut wordy filler phrases",
    "severity": "warn",
-   "dont": "Padding: in order to, due to the fact that, at this point in time, in the event that, for the purpose of, when it comes to, at its core, in today's [X], in a world where, the fact that, a number of. Also Zinsser's clutter: 'personal friend', 'at the present time', 'I might add', 'it is interesting to note'; and Microsoft's openers 'you can' and 'there is/are' when they only delay the verb.",
+   "dont": "Padding: in order to, due to the fact that, at this point in time, in the event that, for the purpose of, when it comes to, at its core, in today's [X], in a world where, the fact that, a number of. Also Zinsser's clutter: 'personal friend', 'at the present time', 'I might add', 'it is interesting to note'; and Microsoft's openers 'you can' and 'there is/are' when they only delay the verb. Era openers too: \"in an era where\", \"in the digital age\", \"in an increasingly [X] world\", \"with the rise of\", \"as [X] continues to evolve\".",
    "do": "Use the short form: to, because, now, if, for, about, many.",
    "rationale": "Each phrase adds words and no meaning.",
    "detect": [
@@ -2725,7 +2837,8 @@
     "\\b(?:currently\\s+)?in\\s+the\\s+process\\s+of\\b",
     "\\bis\\s+intended\\s+(?:only\\s+)?to\\b|\\bcontained\\s+(?:herein|elsewhere|therein)\\b",
     "\\b(?:(?:a|my|her|his|their)\\s+personal\\s+(?:friend|physician|doctor)|I\\s+might\\s+add|it\\s+is\\s+interesting\\s+to\\s+note|at\\s+the\\s+present\\s+time)\\b",
-    "(?:^|[.!?]\\s+)There\\s+(?:is|are|was|were)\\s+[^.!?]{1,50}\\b(?:that|who|which)\\s+\\w+"
+    "(?:^|[.!?]\\s+)There\\s+(?:is|are|was|were)\\s+[^.!?]{1,50}\\b(?:that|who|which)\\s+\\w+",
+    "\\b(?:in\\s+an?\\s+(?:era|age)\\s+(?:where|when|of)|in\\s+the\\s+(?:digital|modern|information)\\s+age|in\\s+an\\s+increasingly\\s+[\\w-]+\\s+world|with\\s+the\\s+rise\\s+of|as\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+continues?\\s+to\\s+(?:evolve|grow|change|advance))\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2766,9 +2879,14 @@
      "bad": "There are many users who skip the setup step.",
      "better": "Many users skip the setup step.",
      "note": ""
+    },
+    {
+     "bad": "In an era where data is everywhere, privacy matters.",
+     "better": "Ad networks can link an email address to a purchase history.",
+     "note": ""
     }
    ],
-   "source": "Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); Plain English Campaign; 18F content guide; SEC Plain English Handbook (1998); Zinsser, On Writing Well (via LitCharts); Microsoft Writing Style Guide; Garner, LawProse Lesson 287",
+   "source": "Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); Plain English Campaign; 18F content guide; SEC Plain English Handbook (1998); Zinsser, On Writing Well (via LitCharts); Microsoft Writing Style Guide; Garner, LawProse Lesson 287; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {
@@ -2895,7 +3013,7 @@
    "category": "filler",
    "name": "Drop scaffolding transitions",
    "severity": "warn",
-   "dont": "Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, In terms of, and \"Let's\" + verb as a transition (\"Let's look at\", \"Let's explore\").",
+   "dont": "Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, As mentioned above, Ultimately (to open a closing paragraph), In terms of, and \"Let's\" + verb as a transition (\"Let's look at\", \"Let's explore\").",
    "do": "Let sentence order carry the connection. Use \"also\", \"so\", or \"but\" when you need a connector.",
    "rationale": "Formal connectors make prose sound like a school essay, and antislop measured several of them as heavily over-used by LLMs.",
    "detect": [
@@ -2903,7 +3021,7 @@
     "'Let's' + verb that introduces the next section"
    ],
    "patterns": [
-    "(?:^|[.!?]\\s+)(?:Moreover|Furthermore|In\\s+addition|Thus|Hence|That\\s+said|As\\s+(?:previously\\s+mentioned|noted\\s+above|mentioned\\s+earlier)),",
+    "(?:^|[.!?]\\s+)(?:Moreover|Furthermore|In\\s+addition|Thus|Hence|That\\s+said|Ultimately|As\\s+(?:previously\\s+mentioned|(?:noted|mentioned|discussed|stated)\\s+(?:above|earlier|before|previously))),",
     "\\bin\\s+terms\\s+of\\b",
     "(?:^|[.!?]\\s+)Let'?s\\s+(?:look\\s+at|explore|take\\s+a\\s+(?:look|closer\\s+look)|examine|break\\s+(?:this|it)\\s+down|unpack)\\b"
    ],
@@ -2928,7 +3046,7 @@
      "note": ""
     }
    ],
-   "source": "avoid-ai-writing (conorbronsdon); Antislop (sam-paech)",
+   "source": "avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
    "scan": "prose"
   },
   {

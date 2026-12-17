@@ -221,8 +221,8 @@ Sources: Google developer documentation style guide; Microsoft Writing Style Gui
 
 *warn, pattern*
 
-- **Don't:** Idioms that don't translate or that some readers won't know: back burner, ballpark, boil the ocean, ducks in a row, hit the ground running, move the goalposts, piece of cake, silver bullet, bite the bullet, in the weeds, drink from a firehose, home run, slam dunk, Hail Mary; and seasons or holidays as dates.
-- **Do:** Say the literal meaning: later, rough estimate, try to do everything, prepared, start quickly, change the requirements, easy, single fix, accept the cost, deep in the details.
+- **Don't:** Idioms that don't translate or that some readers won't know: back burner, ballpark, boil the ocean, ducks in a row, hit the ground running, move the goalposts, piece of cake, silver bullet, bite the bullet, in the weeds, drink from a firehose, home run, slam dunk, Hail Mary, under the hood, heavy lifting; and seasons or holidays as dates.
+- **Do:** Say the literal meaning: later, rough estimate, try to do everything, prepared, start quickly, change the requirements, easy, single fix, accept the cost, deep in the details. Name the mechanism instead of "under the hood", and the work instead of "heavy lifting".
 - **Why:** Idioms fail for readers with limited English and in translation. Google's global-audience guide and 18F both rule them out.
 - **Exceptions:** Fine in casual internal chat with people who share the idiom.
 - **Look for:** Any listed idiom; 'this summer', 'by Thanksgiving' as a deadline
@@ -233,7 +233,7 @@ Sources: Google developer documentation style guide; Microsoft Writing Style Gui
 | There's no silver bullet; we'll have to bite the bullet and rewrite it. | No single fix will work. We need to rewrite the module. |
 | We'll ship it this summer. | We'll ship it by August 31. |
 
-Sources: Google developer documentation style guide; 18F content guide; Orwell, Politics and the English Language (1946); Mailchimp Content Style Guide; Microsoft Writing Style Guide
+Sources: Google developer documentation style guide; 18F content guide; Orwell, Politics and the English Language (1946); Mailchimp Content Style Guide; Microsoft Writing Style Guide; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### CLR-14 Keep paragraphs to one idea
 
@@ -415,7 +415,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Sword, Zombie Nouns (NYT, 2
 
 *warn, pattern*
 
-- **Don't:** Agentless passives for actions with a known actor: "was updated", "were run", "mistakes were made", "it is believed that".
+- **Don't:** Agentless passives for actions with a known actor: "was updated", "were run", "mistakes were made", "it is believed that", "it was found that".
 - **Do:** Name the actor (I, you, the script, the team, commit a1b2c3) and put it first.
 - **Why:** The passive hides whether Claude, the user, or a script made the change, and the reader needs that to trust the claim.
 - **Exceptions:** Use the passive when the actor is unknown or irrelevant ("The package was deprecated in 2023"), in error messages, or to keep a topic in subject position across sentences. GOV.UK also accepts the passive when the outcome matters more than the actor. Check that it really is passive: Pullum showed that Strunk & White misidentified three of their four 'passive' examples.
@@ -427,7 +427,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Sword, Zombie Nouns (NYT, 2
 | The bug has been fixed. | I fixed the bug in parseDate. It now handles time zones. |
 | It is believed that the endpoint is deprecated. | The API docs mark this endpoint as deprecated. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GOV.UK style guide; Army Regulation 25-50 (BLUF); SEC Plain English Handbook (1998); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GOV.UK style guide; Army Regulation 25-50 (BLUF); SEC Plain English Handbook (1998); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### ACT-04 Don't let abstractions act
 
@@ -579,7 +579,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; 18F content guide; Orwell, 
 
 *error, pattern*
 
-- **Don't:** Words that mark text as machine-written even once (avoid-ai-writing Tier 1A): delve, tapestry, realm, paradigm, embark, beacon, testament to, robust, pivotal, underscore, meticulous, seamless, watershed moment, thriving, showcase, bustling, intricate, interplay, ever-evolving, enduring, daunting, landscape (metaphor), journey (metaphor), symphony/dance/orchestra of (metaphor), embrace (metaphor), load-bearing (metaphor). Also "Additionally," to open a sentence.
+- **Don't:** Words that mark text as machine-written even once (avoid-ai-writing Tier 1A): delve, tapestry, realm, paradigm, embark, beacon, testament to, robust, pivotal, underscore, meticulous, seamless, watershed moment, thriving, showcase, bustling, intricate, interplay, ever-evolving, enduring, daunting, landscape (metaphor), journey (metaphor), symphony/dance/orchestra of (metaphor), embrace (metaphor), load-bearing (metaphor). Also "Additionally," to open a sentence. Also "the [industry] landscape" (the fintech landscape, the AI landscape), "a myriad of", "a plethora of", "embrace change", and "start your journey".
 - **Do:** Use the plain word (explore, area, start, shows, strong, important, careful, smooth, complex, lasting, hard), or replace the word with the fact that would justify it.
 - **Why:** These words are over-represented in LLM output by large margins (Wikipedia's era lists; Antislop's measured frequency lists). Readers who know the list stop trusting the text at the first hit.
 - **Exceptions:** Literal or technical senses are fine: robust statistics, an underscore character, a load-bearing wall, a journey in a travel log. Synonyms are not suspect by default.
@@ -591,16 +591,16 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; 18F content guide; Orwell, 
 | Let's delve into the intricate interplay between the scheduler and the queue. | The scheduler and the queue interact in two places: retries and backpressure. |
 | This release marks the next step in our journey toward a more robust platform. | This release adds retries to every outbound call. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Antislop (sam-paech)
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### WORD-07 Cut business jargon
 
 *error, pattern*
 
-- **Don't:** Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings.
+- **Don't:** Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, single source of truth, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.
 - **Do:** Use the plain verb or noun: follow up, contact, improve, easy wins, from now on, time, findings, explain, handle.
 - **Why:** Jargon signals effort without content and often hides who will do what.
-- **Exceptions:** "End-to-end" is fine as a test type; "bandwidth" is fine for networks.
+- **Exceptions:** "End-to-end" is fine as a test type; "bandwidth" is fine for networks. "Single source of truth" is fine in a data-architecture doc that names the system and what it holds.
 - **Look for:** Any listed phrase
 
 | Don't write | Write instead |
@@ -609,7 +609,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude 
 | I'll do a deep dive to unpack the low-hanging fruit. | I'll look for the easy fixes first. |
 | This is a game-changer that will move the needle on retention. | The change should raise 30-day retention. I'll measure it after two weeks. |
 
-Sources: Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); GOV.UK style guide; 18F content guide; Plain English Campaign; Plain English Campaign examples; Mailchimp Content Style Guide
+Sources: Declaude (danielrosehill/Declaude); stop-slop (hardikpandya/stop-slop); GOV.UK style guide; 18F content guide; Plain English Campaign; Plain English Campaign examples; Mailchimp Content Style Guide; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### WORD-08 Cut intensifiers and softeners
 
@@ -650,7 +650,7 @@ Sources: Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev threa
 
 *error, pattern*
 
-- **Don't:** Sales-brochure adjectives and puffery: nestled, breathtaking, stunning, rich history, world-class, best-in-class, cutting-edge, state-of-the-art, revolutionary, groundbreaking, comprehensive, mission-critical, empower.
+- **Don't:** Sales-brochure adjectives and puffery: nestled, breathtaking, stunning, rich history, world-class, best-in-class, cutting-edge, state-of-the-art, revolutionary, groundbreaking, comprehensive, mission-critical, empower, innovative, unmatched, must-have, all-in-one, revolutionize, supercharge, skyrocket. Also launch-copy phrases: "unlock the power of", "harness the power of", "elevate your [X]", "a vibrant community", "guaranteed results", "the ultimate guide", "simple yet powerful", "in just a few clicks", and "it's never been easier".
 - **Do:** Describe the thing plainly, and give the specific fact that would earn the adjective.
 - **Why:** Puffery replaces specific facts with generic praise. The subject gets louder and blurrier at the same time. In Nielsen and Morkes's 1997 study, an objective rewrite of promotional web text scored 27% better on overall usability (only the satisfaction gain was statistically significant). A Sun customer in the same research put it plainly: they wanted fact, not platitudes.
 - **Exceptions:** Fine inside a quotation or when the term is literal ("state-of-the-art" in an ML benchmark table with the score).
@@ -662,7 +662,7 @@ Sources: Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev threa
 | We built a comprehensive, cutting-edge test harness. | The test harness covers all 34 API endpoints and runs in four minutes. |
 | An innovative, best-in-class approach to caching. | A caching layer that cut database reads by 70%. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); Nielsen & Morkes, NN/g (1997)
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude (danielrosehill/Declaude); Nielsen & Morkes, NN/g (1997); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### WORD-11 Keep the small words; write full sentences
 
@@ -686,7 +686,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Microsoft Writing Style Gui
 
 *warn, pattern*
 
-- **Don't:** Two or more of these in one paragraph (avoid-ai-writing Tier 2): harness, navigate, foster, elevate, unleash, streamline, bolster, spearhead, resonate with, revolutionize, underpin, nuanced, crucial, vital, multifaceted, ecosystem (metaphor), myriad, plethora, encompass, catalyze, reimagine, galvanize, augment, cultivate, illuminate, elucidate, juxtapose, transformative, cornerstone, paramount, poised to, burgeoning, nascent, quintessential, overarching, quietly, garner, align with, highlight (verb), enhance, tailored, newfound.
+- **Don't:** Two or more of these in one paragraph (avoid-ai-writing Tier 2): harness, navigate, foster, elevate, unleash, streamline, bolster, spearhead, resonate with, underpin, nuanced, crucial, vital, multifaceted, ecosystem (metaphor), myriad, plethora, encompass, catalyze, reimagine, galvanize, augment, cultivate, illuminate, elucidate, juxtapose, transformative, cornerstone, paramount, poised to, burgeoning, nascent, quintessential, overarching, quietly, garner, align with, highlight (verb), enhance, tailored, newfound.
 - **Do:** Keep one if it's the right word. Replace the rest with plain verbs (use, handle, support, improve, lead, simplify) or with the specific fact.
 - **Why:** Any one of these is normal English. Several together are a strong statistical tell, and they usually stand in for specifics.
 - **Exceptions:** Technical senses don't count: a software ecosystem you name, "navigate to Settings", image augmentation.
@@ -721,7 +721,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 
 *error, pattern*
 
-- **Don't:** Dev-blog and launch-copy slogans: zero config, it just works, batteries included, blazing fast, lightning fast, developer-friendly, out of the box, effortless, frictionless, plug and play, next-generation, enterprise-grade, production-ready (unqualified).
+- **Don't:** Dev-blog and launch-copy slogans: zero config, it just works, batteries included, blazing fast, lightning fast, developer-friendly, out of the box, effortless, frictionless, plug and play, next-generation, next-level, future-proof, enterprise-grade, production-ready (unqualified).
 - **Do:** Name the concrete behavior: what the user does, how long it takes, what the number is.
 - **Why:** Slogans are claims the reader can't check. The specific behavior is shorter to verify and more convincing.
 - **Exceptions:** Fine when followed immediately by the proof ("zero config: it reads your existing tsconfig").
@@ -733,7 +733,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 | Enterprise-grade security out of the box. | Every request is encrypted with TLS 1.3, and SSO with Okta takes one setting. |
 | Effortless, frictionless onboarding. | New users can import their data from a CSV in one step. |
 
-Sources: avoid-ai-writing (conorbronsdon)
+Sources: avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ## Rhetorical templates
 
@@ -741,7 +741,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 
 *error, pattern*
 
-- **Don't:** Negative parallelisms and reversals: "It's not X, it's Y", "not just X but also Y", "X isn't the problem. Y is.", "The question isn't X. It's Y.", "Y rather than X", and negative listing ("Not a X. Not a Y. A Z.").
+- **Don't:** Negative parallelisms and reversals: "It's not X, it's Y", "not just X but also Y", "X isn't the problem. Y is.", "The question isn't X. It's Y.", "Y rather than X", and negative listing ("Not a X. Not a Y. A Z."). Also "Not X. Just Y.", "X is no longer a luxury. It's a necessity.", "Less X, more Y", and "X is more than just Y".
 - **Do:** State Y directly. Mention X only if the reader actually believes X and needs correcting, and then name who believes it.
 - **Why:** The construction argues with a claim nobody made. It's one of the most recognized AI tells.
 - **Exceptions:** Fine when correcting a misconception the user actually stated, or when the contrast is the requested comparison.
@@ -753,7 +753,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 | The bottleneck isn't the database. It's the serializer. | The serializer is the bottleneck. It takes 80% of request time. |
 | Not a framework. Not a library. A way of thinking. | It's a set of conventions for naming and testing services. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); zonderlabs.com/slop + x.com/zhizdev thread; avoid-ai-writing (conorbronsdon); Antislop (sam-paech))
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); zonderlabs.com/slop + x.com/zhizdev thread; avoid-ai-writing (conorbronsdon); Antislop (sam-paech)); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-02 Don't force lists of three
 
@@ -794,7 +794,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/sto
 
 *error, pattern*
 
-- **Don't:** Rhetorical setups: "What if...?" reframes, questions answered in the next sentence, "Think about it:", "Here's what I mean:", colon-then-reveal ("The fix is simple:"), pseudo-clefts ("What makes this hard is...").
+- **Don't:** Rhetorical setups: "What if...?" reframes, questions answered in the next sentence, "Think about it:", "Here's what I mean:", colon-then-reveal ("The fix is simple:"), pseudo-clefts ("What makes this hard is..."). Also "What sets X apart is...".
 - **Do:** Say the point first, in the subject-verb order of a normal sentence.
 - **Why:** Setups delay the point and announce insight instead of delivering it.
 - **Exceptions:** Real questions to the user are fine. So is a question heading in an FAQ.
@@ -806,7 +806,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/sto
 | What makes this hard is the lack of tests. | There are no tests for the payment module, so every change is risky. |
 | The fix is simple: delete one line. | Deleting line 42 fixes it. |
 
-Sources: stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov)
+Sources: stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); avoid-ai-writing (conorbronsdon); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-05 Drop trailing "-ing" commentary
 
@@ -830,7 +830,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
 
 *error, pattern*
 
-- **Don't:** Claims of importance without the specific thing: "marks a pivotal moment", "a testament to", "plays a vital role", "sets the stage for", "represents a shift", "evolving landscape", "This matters because", "The implications are significant", "The stakes are high".
+- **Don't:** Claims of importance without the specific thing: "marks a pivotal moment", "a testament to", "plays a vital role", "sets the stage for", "represents a shift", "evolving landscape", "This matters because", "The implications are significant", "The stakes are high". Also "now more than ever", "more important than ever", and "getting this wrong could be disastrous".
 - **Do:** Name the specific consequence, or cut the sentence.
 - **Why:** Inflation replaces a fact with a generic claim that could apply to anything. Readers learn to skip it.
 - **Exceptions:** Fine when a cited source makes the claim, attributed by name.
@@ -842,13 +842,13 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
 | The 2019 census data serves as a testament to the town's enduring growth. | The town grew from 3,100 people in 2009 to 4,000 in 2019. |
 | The implications are significant. | If the token leaks, anyone can read every customer's invoices. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); avoid-ai-writing (conorbronsdon)
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-07 No false ranges
 
 *warn, pattern*
 
-- **Don't:** "From X to Y" where X and Y aren't ends of a real scale: "from startups to enterprises", "from bug fixes to new features", "from the boardroom to the break room".
+- **Don't:** "From X to Y" where X and Y aren't ends of a real scale: "from startups to enterprises", "from bug fixes to new features", "from the boardroom to the break room". Also "Whether you're a beginner or a seasoned pro", which writes to everyone and so to no one.
 - **Do:** List the actual items, or give the real range with numbers.
 - **Why:** A false range suggests coverage of everything in between, which usually isn't true.
 - **Exceptions:** Real ranges are fine ("from 2019 to 2024", "from 10 ms to 40 ms").
@@ -860,13 +860,13 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); stop-slop
 | The PR covers everything from bug fixes to new features. | The PR fixes two bugs and adds CSV export. |
 | This guide takes you from beginner to expert. | This guide covers setup, the core API, and deployment. |
 
-Sources: Humanizer (blader/humanizer)
+Sources: Humanizer (blader/humanizer); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-08 End with a specific fact or next step
 
 *error, pattern*
 
-- **Don't:** Formulaic endings: "Despite these challenges, X continues to thrive", "The future looks bright", "Exciting times ahead", "In conclusion", outline sections like "Challenges and Future Outlook".
+- **Don't:** Formulaic endings: "Despite these challenges, X continues to thrive", "The future looks bright", "Exciting times ahead", "In conclusion", outline sections like "Challenges and Future Outlook". Also "To sum up", "To conclude", "The future of [X] is bright", "The possibilities are endless", "By following these steps, you can...", and calls to action like "So what are you waiting for?" and "Don't miss out".
 - **Do:** End on the last useful fact, the open question, or the concrete next step. Stop when you're done.
 - **Why:** Generic conclusions restate nothing specific and signal that the writer ran out of content.
 - **Look for:** 'Despite (its/these) ... challenges'; 'the future looks bright', 'exciting times', 'remains to be seen'; 'In conclusion', 'Overall,' as the opener of a summary paragraph
@@ -877,13 +877,13 @@ Sources: Humanizer (blader/humanizer)
 | In conclusion, the migration was a success and the future looks bright. | The migration finished with no downtime. Next, we'll remove the old tables on June 1. |
 | Only time will tell whether the fix holds. | I'll check the error rate tomorrow morning. If it's above 0.1%, I'll roll back. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-09 No hooks or launch-copy openers
 
 *error, pattern*
 
-- **Don't:** Attention hooks and ad copy: "Imagine a world where...", "Picture this:", "The catch?", "Plot twist:", "Spoiler:", "Here's the kicker", "Meet X, your new favorite...", "But what does this mean for developers?", "N things you need to know", "This one is worth your time".
+- **Don't:** Attention hooks and ad copy: "Imagine a world where...", "Picture this:", "The catch?", "Plot twist:", "Spoiler:", "Here's the kicker", "Meet X, your new favorite...", "But what does this mean for developers?", "N things you need to know", "This one is worth your time". Also "Have you ever wondered...?", "Gone are the days of...", "Look no further", "The result?", "The best part?", "We're excited to announce...", "Struggling with X? You're not alone.", and "The world of X can be overwhelming".
 - **Do:** Open with the fact or the news. End with the last useful fact.
 - **Why:** Hooks promise a payoff the text then has to deliver, and in technical writing the reader already chose to read.
 - **Look for:** Sentence-initial hook phrase; Rhetorical question that introduces the next section
@@ -894,13 +894,13 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
 | The catch? It only works on Linux. | It only works on Linux. |
 | But what does this mean for developers? Plot twist: you don't need to change anything. | Existing code keeps working without changes. |
 
-Sources: avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup)
+Sources: avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### TPL-10 No false concessions or invented crowds
 
 *error, pattern*
 
-- **Don't:** Concessions that stage balance without content ("While X is impressive, Y remains a challenge"), and contrasts against an imagined lagging group ("while everyone else was still debating", "unlike most tools", "most people don't realize").
+- **Don't:** Concessions that stage balance without content ("While X is impressive, Y remains a challenge"), and contrasts against an imagined lagging group ("while everyone else was still debating", "unlike most tools", "most people don't realize"). Also appeals to what "we all know" or "everyone knows".
 - **Do:** State the specific limitation, or name the real competitor and the real difference.
 - **Why:** The concession and the crowd are both invented to make the claim feel earned.
 - **Exceptions:** Real comparisons with named alternatives are fine.
@@ -912,7 +912,7 @@ Sources: avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop); n
 | While everyone else was still debating, we shipped. | We shipped in March, two months before the next comparable tool. |
 | Unlike most tools, it respects your privacy. | It stores nothing on our servers. Unlike Grammarly, it runs entirely offline. |
 
-Sources: avoid-ai-writing (conorbronsdon)
+Sources: avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ## Filler and chat habits
 
@@ -920,7 +920,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 
 *error, pattern*
 
-- **Don't:** Openers and labels that announce content instead of giving it: "Here's the thing:", "Here's what I found", "The short version:", "Let me be clear", "It turns out", "Let me walk you through", "In this section, we'll", "Let's dive in", "Done:".
+- **Don't:** Openers and labels that announce content instead of giving it: "Here's the thing:", "Here's what I found", "The short version:", "Let me be clear", "It turns out", "Let me walk you through", "In this section, we'll", "Let's dive in", "Done:". Also "It's worth mentioning", "It goes without saying", "Let's face it", "Before we get started", "In this article, we'll...", "The bottom line is", and a "Key takeaways" section that repeats the headings.
 - **Do:** Start with the content itself.
 - **Why:** Announcements cost reading time and push the point further down. Pinker calls this metadiscourse: signposting the text instead of writing it.
 - **Exceptions:** "Here's the diff" is fine when it introduces an attached artifact.
@@ -932,13 +932,13 @@ Sources: avoid-ai-writing (conorbronsdon)
 | It's worth noting that the API also supports pagination. | The API also supports pagination. |
 | Let me walk you through what I found. It turns out the token expired. | The token expired. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Humanizer (blader/humanizer); Pinker, The Sense of Style (2014)
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); no-ai-slop (realrossmanngroup); Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### FILL-02 No chatbot openers or sign-offs
 
 *error, pattern*
 
-- **Don't:** Service-desk phrases: "Certainly!", "Of course!", "Absolutely!", "I hope this helps!", "Let me know if you have any questions", "Would you like me to...?", "Is there anything else?", "Happy coding!".
+- **Don't:** Service-desk phrases: "Certainly!", "Of course!", "Absolutely!", "I hope this helps!", "Let me know if you have any questions", "Would you like me to...?", "Is there anything else?", "Happy coding!", "Happy writing!".
 - **Do:** Start with the answer. End when the content ends. Offer a next step only when it is specific and likely wanted.
 - **Why:** These phrases are the clearest marker of chatbot text and carry no content.
 - **Exceptions:** A specific offer is fine when the next step is real and the user would likely want it ("Want me to open the PR?").
@@ -950,7 +950,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/sto
 | I hope this helps! Let me know if you have any other questions. | (Delete.) |
 | Would you like me to explain anything else or make further changes? | I didn't touch the tests for the old endpoint. They'll fail until we delete them. |
 
-Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); no-ai-slop (realrossmanngroup)
+Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); no-ai-slop (realrossmanngroup); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### FILL-03 No flattery or validation
 
@@ -973,7 +973,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
 
 *error, pattern*
 
-- **Don't:** Stacked qualifiers and reflexive caution: "could potentially possibly", "it may be worth considering", "it seems like it might", "generally speaking, in most cases".
+- **Don't:** Stacked qualifiers and reflexive caution: "could potentially possibly", "it may be worth considering", "it seems like it might", "generally speaking, in most cases". Also "it could be argued that" and "it may be the case that".
 - **Do:** Use one qualifier where real uncertainty exists, and say what it depends on. Otherwise state the claim.
 - **Why:** Stacked hedges hide how sure you are. One precise hedge tells the reader what to check. Pinker calls reflexive qualifiers ('somewhat', 'relatively', 'apparently') soggy apologies; keep a hedge only where you'd defend it.
 - **Exceptions:** Medical, legal, and financial content may need explicit caveats. Keep them specific. The opposite failure is also real: CDC CCI item 11 asks that real uncertainty be stated (see CLR-18).
@@ -985,7 +985,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)
 | It may be worth considering adding an index. | Add an index on orders.user_id. The query scans 2M rows without it. |
 | It seems like it might be a race condition. | It's probably a race condition: it fails only with 4+ workers. I haven't confirmed it yet. |
 
-Sources: Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); CDC Clear Communication Index
+Sources: Humanizer (blader/humanizer); Pinker, The Sense of Style (2014); CDC Clear Communication Index; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### FILL-05 Name your sources
 
@@ -1026,7 +1026,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); avoid-ai-
 
 *warn, pattern*
 
-- **Don't:** Padding: in order to, due to the fact that, at this point in time, in the event that, for the purpose of, when it comes to, at its core, in today's [X], in a world where, the fact that, a number of. Also Zinsser's clutter: 'personal friend', 'at the present time', 'I might add', 'it is interesting to note'; and Microsoft's openers 'you can' and 'there is/are' when they only delay the verb.
+- **Don't:** Padding: in order to, due to the fact that, at this point in time, in the event that, for the purpose of, when it comes to, at its core, in today's [X], in a world where, the fact that, a number of. Also Zinsser's clutter: 'personal friend', 'at the present time', 'I might add', 'it is interesting to note'; and Microsoft's openers 'you can' and 'there is/are' when they only delay the verb. Era openers too: "in an era where", "in the digital age", "in an increasingly [X] world", "with the rise of", "as [X] continues to evolve".
 - **Do:** Use the short form: to, because, now, if, for, about, many.
 - **Why:** Each phrase adds words and no meaning.
 - **Look for:** Any listed phrase
@@ -1037,7 +1037,7 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); avoid-ai-
 | Due to the fact that the API is rate-limited, requests fail at this point in time. | Requests fail now because the API is rate-limited. |
 | When it comes to caching, at its core the issue is invalidation. | Cache invalidation is the hard part. |
 
-Sources: Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); Plain English Campaign; 18F content guide; SEC Plain English Handbook (1998); Zinsser, On Writing Well (via LitCharts); Microsoft Writing Style Guide; Garner, LawProse Lesson 287
+Sources: Humanizer (blader/humanizer); stop-slop (hardikpandya/stop-slop); Plain English Campaign; 18F content guide; SEC Plain English Handbook (1998); Zinsser, On Writing Well (via LitCharts); Microsoft Writing Style Guide; Garner, LawProse Lesson 287; Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ### FILL-08 No sweeping absolutes
 
@@ -1096,7 +1096,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 
 *warn, pattern*
 
-- **Don't:** Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, In terms of, and "Let's" + verb as a transition ("Let's look at", "Let's explore").
+- **Don't:** Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, As mentioned above, Ultimately (to open a closing paragraph), In terms of, and "Let's" + verb as a transition ("Let's look at", "Let's explore").
 - **Do:** Let sentence order carry the connection. Use "also", "so", or "but" when you need a connector.
 - **Why:** Formal connectors make prose sound like a school essay, and antislop measured several of them as heavily over-used by LLMs.
 - **Exceptions:** "Thus" is fine in math proofs.
@@ -1108,7 +1108,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 | Let's take a closer look at the error. | The error comes from line 88, where config is undefined. |
 | In terms of performance, the new query is better. | The new query is 4x faster. |
 
-Sources: avoid-ai-writing (conorbronsdon); Antislop (sam-paech)
+Sources: avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
 
 ## Order, emphasis, and claims
 

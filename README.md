@@ -39,7 +39,7 @@ The rules come from two kinds of sources.
 
 Plain-language guidance tells writers what to do. PlainLang draws on the federal plain-language guidelines, the SEC Plain English Handbook, GOV.UK, CDC's Clear Communication Index and Simply Put, NIH's Clear & Simple, HHS Health Literacy Online, the Microsoft, Google, and Mailchimp style guides, and the work of Williams, Pinker, Orwell, Zinsser, Flesch, and Gopen & Swan.
 
-Catalogs of AI-writing tells say what to avoid. These include Wikipedia's Signs of AI writing, Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, and the Antislop research, along with Zhizhuo Zhou's study of unclear Claude Code replies.
+Catalogs of AI-writing tells say what to avoid. These include Wikipedia's Signs of AI writing, Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, Boki's list of 148 AI phrases to avoid, and the Antislop research, along with Zhizhuo Zhou's study of unclear Claude Code replies.
 
 Rules fall into eight groups:
 
