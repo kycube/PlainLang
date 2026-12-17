@@ -60,6 +60,14 @@ class CLI(unittest.TestCase):
         self.assertNotIn("FMT-01", {f["rule"] for f in one["findings"]})
         self.assertIn("FMT-01", {f["rule"] for f in two["findings"]})
 
+    def test_curly_apostrophes(self):
+        rep = json.loads(run("check", "--json", "--fail-on", "none", "--text", "Here’s the thing: we’re excited to announce it.").stdout)
+        found = {f["rule"]: f for f in rep["findings"]}
+        self.assertIn("FILL-01", found)
+        self.assertIn("TPL-09", found)
+        self.assertEqual(found["FILL-01"]["match"], "Here’s the thing")
+        self.assertEqual(found["TPL-09"]["column"], 19)
+
     def test_explain_and_rules(self):
         self.assertIn("serial", run("explain", "FMT-14").stdout.lower())
         self.assertEqual(run("explain", "NOPE-1").returncode, 2)

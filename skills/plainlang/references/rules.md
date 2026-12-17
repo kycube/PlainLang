@@ -597,10 +597,10 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Declaude 
 
 *error, pattern*
 
-- **Don't:** Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, single source of truth, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.
+- **Don't:** Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.
 - **Do:** Use the plain verb or noun: follow up, contact, improve, easy wins, from now on, time, findings, explain, handle.
 - **Why:** Jargon signals effort without content and often hides who will do what.
-- **Exceptions:** "End-to-end" is fine as a test type; "bandwidth" is fine for networks. "Single source of truth" is fine in a data-architecture doc that names the system and what it holds.
+- **Exceptions:** "End-to-end" is fine as a test type; "bandwidth" is fine for networks.
 - **Look for:** Any listed phrase
 
 | Don't write | Write instead |
@@ -883,9 +883,10 @@ Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer); Boki, 148
 
 *error, pattern*
 
-- **Don't:** Attention hooks and ad copy: "Imagine a world where...", "Picture this:", "The catch?", "Plot twist:", "Spoiler:", "Here's the kicker", "Meet X, your new favorite...", "But what does this mean for developers?", "N things you need to know", "This one is worth your time". Also "Have you ever wondered...?", "Gone are the days of...", "Look no further", "The result?", "The best part?", "We're excited to announce...", "Struggling with X? You're not alone.", and "The world of X can be overwhelming".
+- **Don't:** Attention hooks and ad copy: "Imagine a world where...", "Picture this:", "The catch?", "Plot twist:", "Spoiler:", "Here's the kicker", "Meet X, your new favorite...", "But what does this mean for developers?", "N things you need to know", "This one is worth your time". Also "Have you ever wondered...?", "Gone are the days of...", "Look no further", "The result?", "The best part?", "We're excited (or thrilled) to announce...", "Struggling with X? You're not alone.", and "The world of X can be overwhelming".
 - **Do:** Open with the fact or the news. End with the last useful fact.
 - **Why:** Hooks promise a payoff the text then has to deliver, and in technical writing the reader already chose to read.
+- **Exceptions:** "We're pleased to announce" and "proud to announce" are fine in formal statements such as press releases.
 - **Look for:** Sentence-initial hook phrase; Rhetorical question that introduces the next section
 
 | Don't write | Write instead |

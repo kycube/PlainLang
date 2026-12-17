@@ -178,6 +178,14 @@ def select_rules(rules: list[dict], only: list[str], skip: list[str], include_fi
     return selected
 
 
+APOSTROPHES = str.maketrans({"‘": "'", "’": "'"})
+
+
+def restore_apostrophes(seg: str, original: str, start: int) -> str:
+    """Put back the curly apostrophes the writer typed, keeping masked spans blank."""
+    orig = original[start:start + len(seg)]
+    return "".join(o if o in "‘’" else c for c, o in zip(seg, orig))
+
 LISTY = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|\|)")
 
 
@@ -188,6 +196,9 @@ def is_structured(par: str) -> bool:
 
 
 def check_text(text: str, rules: list[dict], include_code: bool = False, include_quotes: bool = False) -> dict:
+    original = text
+    # Patterns are written with straight apostrophes. The swap keeps the length, so offsets still fit the original.
+    text = text.translate(APOSTROPHES)
     prose = mask(text, include_code, include_quotes)
     findings = []
     for raw in rules:
@@ -224,7 +235,7 @@ def check_text(text: str, rules: list[dict], include_code: bool = False, include
                     "severity": raw.get("severity", "warn"),
                     "line": line,
                     "column": col,
-                    "match": re.sub(r"\s+", " ", txt[lead:].strip())[:160],
+                    "match": re.sub(r"\s+", " ", restore_apostrophes(txt[lead:], original, start).strip())[:160],
                     "fix": raw.get("do", ""),
                 }
                 if sub:

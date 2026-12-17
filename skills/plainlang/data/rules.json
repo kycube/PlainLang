@@ -1663,7 +1663,7 @@
    "category": "words",
    "name": "Cut business jargon",
    "severity": "error",
-   "dont": "Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, single source of truth, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.",
+   "dont": "Corporate filler: circle back, touch base, reach out, move the needle, low-hanging fruit, going forward / moving forward, bandwidth (for time), actionable insights, best practices, value-add, end-to-end, deep dive, unpack, navigate (challenges), lean into, double down, game-changer, paradigm shift, synergy, holistic, on the same page, take it offline, at the end of the day. Plus the GOV.UK and 18F list: deliver (for abstract things), drive (for schemes), tackle, progress (as a verb), key (unless it unlocks something), impact (as a verb), dialogue, liaise, incentivize, ring-fence, slim down, one-stop shop, touchpoint, thought leader, transform. The Plain English Campaign's management-speak list adds: blue-sky thinking, pushing the envelope, take it to the next level, bring to the table, core competencies, be proactive not reactive. Mailchimp's word list adds: automagical, ninja, rockstar, wizard, unicorn (unless literal), crushing it, killing it, best-in-breed, rise and grind, disruptor, funnel, learnings. Boki's list adds: foster a culture of, streamline your workflow, take your [X] to new heights, add value, stay ahead of the curve, growth engine, growth flywheel, north star, competitive edge, content ecosystem, achieve sustainable growth, drive results, and drive impact.",
    "do": "Use the plain verb or noun: follow up, contact, improve, easy wins, from now on, time, findings, explain, handle.",
    "rationale": "Jargon signals effort without content and often hides who will do what.",
    "detect": [
@@ -1676,13 +1676,13 @@
     "\\b(?:deliver(?:s|ed|ing)?\\s+(?:on\\s+)?(?:outcomes?|value|results?|change|priorities|objectives|our\\s+\\w+)|driv(?:e|es|ing)\\s+(?:growth|change|adoption|engagement|innovation|value|results|impact|outcomes|success)|tackl(?:e|es|ed|ing)\\s+(?:the\\s+)?(?:issue|problem|challenge)s?|progress(?:ing)?\\s+(?:the|this|our)\\s+\\w+|impact(?:s|ed|ing)?\\s+(?:the|our|your|their)\\b|liais(?:e|es|ed|ing)|incentiviz(?:e|es|ed|ing)|incentivis(?:e|es|ed|ing)|ring[- ]fenc(?:e|ed|ing)|one-stop\\s+shop|touchpoints?|thought\\s+leaders?(?:hip)?)\\b",
     "\\b(?:blue[- ]sky\\s+thinking|push(?:ing)?\\s+the\\s+envelope|tak(?:e|es|ing)\\s+(?:it|this|them|your\\s+[\\w-]+(?:\\s+[\\w-]+)?)\\s+to\\s+(?:the\\s+next\\s+level|new\\s+heights)|bring\\s+(?:it\\s+)?to\\s+the\\s+table|core\\s+competenc(?:y|ies)|be\\s+proactive|client\\s+focus|there\\s+is\\s+no\\s+'?i'?\\s+in\\s+team)\\b",
     "\\b(?:automagical(?:ly)?|rock\\s?stars?|ninjas?|unicorns?|crushing\\s+it|killing\\s+it|best[- ]in[- ]breed|rise\\s+and\\s+grind|disruptors?)\\b",
-    "\\b(?:foster(?:s|ed|ing)?\\s+a\\s+culture\\s+of|streamlin(?:e|es|ed|ing)\\s+(?:your|our|the)\\s+workflows?|ahead\\s+of\\s+the\\s+curve|single\\s+source\\s+of\\s+truth|growth\\s+(?:engine|flywheel)|(?:our|your|their|its|a)\\s+north\\s+star|competitive\\s+edge|content\\s+ecosystem|achiev(?:e|es|ed|ing)\\s+sustainable\\s+growth)\\b",
+    "\\b(?:foster(?:s|ed|ing)?\\s+a\\s+culture\\s+of|streamlin(?:e|es|ed|ing)\\s+(?:your|our|the)\\s+workflows?|ahead\\s+of\\s+the\\s+curve|growth\\s+(?:engine|flywheel)|(?:our|your|their|its|a)\\s+north\\s+star|competitive\\s+edge|content\\s+ecosystem|achiev(?:e|es|ed|ing)\\s+sustainable\\s+growth)\\b",
     "\\badd(?:s|ed|ing)?\\s+(?:real\\s+|more\\s+)?value(?=\\s+(?:for|to)\\s+(?:users|customers|clients|the\\s+business|our|your|their|everyone|people)\\b|[.!,])"
    ],
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "\"End-to-end\" is fine as a test type; \"bandwidth\" is fine for networks. \"Single source of truth\" is fine in a data-architecture doc that names the system and what it holds.",
+   "exceptions": "\"End-to-end\" is fine as a test type; \"bandwidth\" is fine for networks.",
    "examples": [
     {
      "bad": "Let's circle back on this going forward once we have bandwidth.",
@@ -2454,7 +2454,7 @@
    "category": "templates",
    "name": "No hooks or launch-copy openers",
    "severity": "error",
-   "dont": "Attention hooks and ad copy: \"Imagine a world where...\", \"Picture this:\", \"The catch?\", \"Plot twist:\", \"Spoiler:\", \"Here's the kicker\", \"Meet X, your new favorite...\", \"But what does this mean for developers?\", \"N things you need to know\", \"This one is worth your time\". Also \"Have you ever wondered...?\", \"Gone are the days of...\", \"Look no further\", \"The result?\", \"The best part?\", \"We're excited to announce...\", \"Struggling with X? You're not alone.\", and \"The world of X can be overwhelming\".",
+   "dont": "Attention hooks and ad copy: \"Imagine a world where...\", \"Picture this:\", \"The catch?\", \"Plot twist:\", \"Spoiler:\", \"Here's the kicker\", \"Meet X, your new favorite...\", \"But what does this mean for developers?\", \"N things you need to know\", \"This one is worth your time\". Also \"Have you ever wondered...?\", \"Gone are the days of...\", \"Look no further\", \"The result?\", \"The best part?\", \"We're excited (or thrilled) to announce...\", \"Struggling with X? You're not alone.\", and \"The world of X can be overwhelming\".",
    "do": "Open with the fact or the news. End with the last useful fact.",
    "rationale": "Hooks promise a payoff the text then has to deliver, and in technical writing the reader already chose to read.",
    "detect": [
@@ -2466,14 +2466,14 @@
     "\\bBut\\s+what\\s+does\\s+(?:this|that|it)\\s+(?:mean|look\\s+like)\\s+for\\b",
     "\\b(?:is|are)\\s+worth\\s+(?:your\\s+time|a\\s+read|reading|a\\s+look)\\b",
     "(?:^|\\n)\\s*(?:\\d+|Three|Four|Five|Seven|Ten)\\s+things\\s+(?:you\\s+need\\s+to|to)\\s+know\\b",
-    "\\b(?:we'?re|we\\s+are|I'?m|I\\s+am)\\s+(?:so\\s+|very\\s+)?(?:excited|thrilled|delighted|proud|pleased)\\s+to\\s+(?:announce|share|introduce|unveil|launch)\\b",
+    "\\b(?:we'?re|we\\s+are|I'?m|I\\s+am)\\s+(?:so\\s+|very\\s+)?(?:excited|thrilled|delighted)\\s+to\\s+(?:announce|share|introduce|unveil|launch)\\b",
     "\\?\\s+You'?re\\s+not\\s+alone\\b",
     "\\bThe\\s+world\\s+of\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+(?:can\\s+be|is)\\s+(?:overwhelming|confusing|intimidating)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "",
+   "exceptions": "\"We're pleased to announce\" and \"proud to announce\" are fine in formal statements such as press releases.",
    "examples": [
     {
      "bad": "Imagine a world where deploys never fail. Meet Shipit, your new favorite CLI.",
@@ -2838,7 +2838,7 @@
     "\\bis\\s+intended\\s+(?:only\\s+)?to\\b|\\bcontained\\s+(?:herein|elsewhere|therein)\\b",
     "\\b(?:(?:a|my|her|his|their)\\s+personal\\s+(?:friend|physician|doctor)|I\\s+might\\s+add|it\\s+is\\s+interesting\\s+to\\s+note|at\\s+the\\s+present\\s+time)\\b",
     "(?:^|[.!?]\\s+)There\\s+(?:is|are|was|were)\\s+[^.!?]{1,50}\\b(?:that|who|which)\\s+\\w+",
-    "\\b(?:in\\s+an?\\s+(?:era|age)\\s+(?:where|when|of)|in\\s+the\\s+(?:digital|modern|information)\\s+age|in\\s+an\\s+increasingly\\s+[\\w-]+\\s+world|with\\s+the\\s+rise\\s+of|as\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+continues?\\s+to\\s+(?:evolve|grow|change|advance))\\b"
+    "\\b(?:in\\s+an?\\s+(?:era|age)\\s+(?:where|when|of)|in\\s+the\\s+(?:digital|modern|information)\\s+age|in\\s+an\\s+increasingly\\s+[\\w-]+\\s+world|with\\s+the\\s+rise\\s+of|as\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+continues?\\s+to\\s+evolve)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
