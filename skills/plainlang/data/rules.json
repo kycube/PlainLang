@@ -238,14 +238,14 @@
    ],
    "patterns": [
     "\\bnot\\s+(?:un|in|im|non|dis)\\w{3,}\\b",
-    "\\b(?:not|no|never|cannot|can'?t|won'?t)\\b[^.!?]{0,50}\\b(?:unless|except|other\\s+than|without)\\b",
+    "\\b(?:not|no|never|cannot|can'?t|won'?t)\\b[^.!?]{0,50}\\b(?:unless|except|other\\s+than|without(?!\\s+(?:[\\w']+\\s+){0,3}(?:review|approval|permission|consent|sign-?off)\\b))\\b",
     "\\b(?:other\\s+than|except\\s+for)\\b[^.!?]{0,60}\\b(?:may|can|will|should)\\s+not\\b",
     "\\byou\\s+should(?:n'?t)?\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "Warnings that must stand out (\"Do not unplug during the update\") are fine. usability.gov 15:10: a negative can be clearer when a wrong step is likely or its consequences are serious. 'You should' is fine for genuine recommendations in technical advice; the HHS caution is about preaching to the reader.",
+   "exceptions": "Warnings that must stand out (\"Do not unplug during the update\") are fine. So are rules about approval (\"Do not merge without my review\"). usability.gov 15:10: a negative can be clearer when a wrong step is likely or its consequences are serious. 'You should' is fine for genuine recommendations in technical advice; the HHS caution is about preaching to the reader.",
    "examples": [
     {
      "bad": "Persons other than the primary beneficiary may not receive these dividends.",
@@ -273,7 +273,7 @@
      "note": "Human-identified: CDC Simply Put; also HHS Health Literacy Online 2.4."
     }
    ],
-   "source": "SEC Plain English Handbook (1998); Williams & Bizup, Style; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Google developer documentation style guide; HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15",
+   "source": "SEC Plain English Handbook (1998); Williams & Bizup, Style; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Google developer documentation style guide; HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -512,7 +512,7 @@
    "name": "Define terms and abbreviations the first time",
    "severity": "warn",
    "dont": "Unexplained acronyms, internal codenames, and specialist terms used as if the reader knows them.",
-   "do": "Spell out an abbreviation at first use, with the short form in parentheses. Explain a specialist term in plain words the first time, or use the plain words instead.",
+   "do": "Spell out an abbreviation at first use, with the short form in parentheses. Keep a specialist term when it is the exact name for something, and explain it in plain words the first time.",
    "rationale": "Undefined terms are the most visible symptom of the curse of knowledge. GOV.UK requires explaining specialist terms even for specialist audiences.",
    "detect": [
     "Three or more undefined acronyms in one sentence (pattern); any acronym not defined earlier (LLM check)",
@@ -550,7 +550,7 @@
      "note": "Human-identified: HHS Health Literacy Online 2.6."
     }
    ],
-   "source": "GOV.UK style guide; Google developer documentation style guide; Pinker, The Sense of Style (2014); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; CDC Clear Communication Index",
+   "source": "GOV.UK style guide; Google developer documentation style guide; Pinker, The Sense of Style (2014); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; CDC Clear Communication Index; Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -1032,6 +1032,82 @@
    "scan": "prose"
   },
   {
+   "id": "CLR-22",
+   "category": "clarity",
+   "name": "Write commands as commands",
+   "severity": "warn",
+   "dont": "Rules and requests written as if they were facts: \"The PR doesn't land without my review\", \"Secrets never go in the repo\".",
+   "do": "Use the command form (\"Do not merge the PR without my review\") or \"must\" (\"You must not merge the PR without my review\"). Keep plain statements for facts.",
+   "rationale": "A sentence such as \"The release doesn't ship on Friday\" could be a rule, a prediction, or a report. The reader has to guess whether to act.",
+   "detect": [
+    "A present-tense statement that the reader is expected to obey",
+    "A sentence that could be a rule or a report of what happens now",
+    "\"I do not\" or \"we do not\" used to give someone else an order"
+   ],
+   "patterns": [
+    "\\b(?:the|this|that|a|an|our|your|any|each|every)\\s+(?:[\\w-]+\\s+){1,3}?(?:(?:doesn't|does\\s+not)\\s+(?:land|merge|ship|deploy|launch|go\\s+(?:out|live))|never\\s+(?:lands|merges|ships|deploys|launches|goes\\s+(?:out|live)))\\b[^.!?\\n]{0,30}?\\b(?:without|until|unless)\\b[^.!?\\n]{0,30}?\\b(?:review|approval|sign-?off|permission|consent)\\b",
+    "\\b(?:nothing|no\\s+[\\w-]+)\\s+(?:lands|merges|ships|deploys|launches|goes\\s+(?:out|live))\\s+(?:[\\w-]+\\s+){0,3}?(?:without|until|unless)\\b",
+    "\\b(?:secrets|passwords|credentials|tokens|api\\s+keys)\\s+never\\s+go\\b"
+   ],
+   "case_sensitive": false,
+   "min_matches": 1,
+   "scope": "sentence",
+   "exceptions": "Statements of fact stay as statements: \"The server rejects requests without a token.\" So does a promise about your own work: \"I won't merge this without your review.\"",
+   "examples": [
+    {
+     "bad": "The release doesn't ship without my approval.",
+     "better": "Do not ship the release without my approval.",
+     "note": ""
+    },
+    {
+     "bad": "Nothing merges until the tests pass.",
+     "better": "You must not merge anything until the tests pass.",
+     "note": ""
+    },
+    {
+     "bad": "Secrets never go in the repo.",
+     "better": "Do not commit secrets to the repo.",
+     "note": ""
+    }
+   ],
+   "source": "Fifteen writing guidelines shared by the project owner (original author not recorded)",
+   "scan": "prose"
+  },
+  {
+   "id": "CLR-23",
+   "category": "clarity",
+   "name": "Give each verb its object",
+   "severity": "warn",
+   "dont": "Verbs that need an object, left without one: \"Before you send, check the list\", \"After you delete, restart the service\".",
+   "do": "Say what the action applies to: \"Before you send the email\", \"After you delete the old logs\".",
+   "rationale": "Without the object, the reader has to work out what to send or delete. A wrong guess can be costly.",
+   "detect": [
+    "A verb such as send, delete, remove, or approve with nothing after it",
+    "An instruction that makes you ask \"send what?\""
+   ],
+   "patterns": [
+    "\\b(?:before|after|when|once|until|if)\\s+(?:you|we|I)\\s+(?:send|delete|remove|replace|share|attach|submit|approve|reject|confirm|enable|disable|rename|upload)(?=\\s*[,.;:!?])"
+   ],
+   "case_sensitive": false,
+   "min_matches": 1,
+   "scope": "sentence",
+   "exceptions": "Some verbs commonly stand alone in their field: \"Run the tests before you deploy\", \"before you merge\". Leave them when there is only one thing they could apply to.",
+   "examples": [
+    {
+     "bad": "Before you send, check the recipient list.",
+     "better": "Before you send the email, check the recipient list.",
+     "note": ""
+    },
+    {
+     "bad": "After you delete, restart the service.",
+     "better": "After you delete the old logs, restart the service.",
+     "note": ""
+    }
+   ],
+   "source": "Fifteen writing guidelines shared by the project owner (original author not recorded)",
+   "scan": "prose"
+  },
+  {
    "id": "ACT-01",
    "category": "actors",
    "name": "Make the actor the subject",
@@ -1239,8 +1315,8 @@
     "\\b(?:(?:this|that)(?:\\s+(?:change|fix|refactor|approach|design|update|PR|commit))?|the\\s+(?:change|fix|refactor|approach|design|data|evidence|result|update|work))\\s+(?:ensures|unlocks|enables|settles|surfaces|drives|buys|gives\\s+us|points\\s+to|tells\\s+us|speaks\\s+to|addresses)\\b",
     "\\b(?:the\\s+)?(?:data|numbers|market|culture|conversation|decision|complaint)\\s+(?:tells|shows us|rewards|shifts|emerges|emerged|moves toward|becomes|became)\\b",
     "^What this (?:settles|means|tells us)\\b",
-    "\\b(?:docstring|comment|function|method|test|code|script|check|rule|query|loop|parser|compiler|linter|config|flag|fix|patch|bug|change|commit|refactor|error|log|message|document|doc|report|paper|essay|chart|table|number|policy|plan|design|worksheet|song|story|conversation|chaos|idea|theory|argument|objection|assumption|asymmetry|constraint|approach|framework|pattern|fallback|guard|branch|cache|hook|wrapper|schema|API|library)s?\\s+(?:quietly\\s+|silently\\s+|happily\\s+|just\\s+|simply\\s+|never\\s+|also\\s+|then\\s+)?(?:swallow(?:s|ed)?|promised|promises?(?=\\s+(?:that\\s+)?(?:it|they|there|he|she|the|a|an|no|every|each|all|its|their|this|these)\\b)|forgets?|forgot|hopes?|hoped|bites?|eats?|begs?|(?:mis)?understands?|misunderstood|whispers?|screams?|shouts?|insists|pretends?|pretended|wants|believes|thinks|remembers|apologizes|is\\s+(?:eating|begging|lying))\\b",
-    "(?:[ ]{3,}|\\bthis\\s+)(?:quietly\\s+|silently\\s+|happily\\s+)?(?:swallows|promises(?=\\s+(?:that\\s+)?(?:it|they|there|he|she|the|a|an|no|every|each|all|its|their|this|these)\\b)|forgets|hopes|bites|eats|begs|misunderstands|insists|pretends)\\b"
+    "\\b(?:docstring|comment|function|method|test|code|script|check|rule|query|loop|parser|compiler|linter|config|flag|fix|patch|bug|change|commit|refactor|error|log|message|document|doc|report|paper|essay|chart|table|number|policy|plan|design|worksheet|song|story|conversation|chaos|idea|theory|argument|objection|assumption|asymmetry|constraint|approach|framework|pattern|fallback|guard|branch|cache|hook|wrapper|schema|migration|API|library)s?\\s+(?:quietly\\s+|silently\\s+|happily\\s+|just\\s+|simply\\s+|never\\s+|also\\s+|then\\s+)?(?:swallow(?:s|ed)?|promised|promises?(?=\\s+(?:that\\s+)?(?:it|they|there|he|she|the|a|an|no|every|each|all|its|their|this|these)\\b)|forgets?|forgot|hopes?|hoped|bites?|eats?|ate|begs?|(?:mis)?understands?|misunderstood|whispers?|screams?|shouts?|insists|pretends?|pretended|wants|believes|thinks|remembers|apologizes|is\\s+(?:eating|begging|lying))\\b",
+    "(?:[ ]{3,}|\\bthis\\s+)(?:quietly\\s+|silently\\s+|happily\\s+)?(?:swallows|promises(?=\\s+(?:that\\s+)?(?:it|they|there|he|she|the|a|an|no|every|each|all|its|their|this|these)\\b)|forgets|hopes|bites|eats|ate|begs|misunderstands|insists|pretends)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1278,7 +1354,7 @@
      "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -1444,7 +1520,7 @@
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "Use the formal term when it's the precise one and the reader knows it (\"leverage\" in finance).",
+   "exceptions": "Keep a term of art when it's the precise word (\"predicate\" in SQL, \"leverage\" in finance). See WORD-18.",
    "examples": [
     {
      "bad": "The duck made a grape availability request as he arrived at the beverage retailer.",
@@ -1472,7 +1548,7 @@
      "note": "Human-identified: Plain English Campaign Golden Bull, 2003 (Lloyds pharmacy). Rewrite is ours."
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); Humanizer (blader/humanizer); Orwell, Politics and the English Language (1946); GOV.UK style guide; 18F content guide",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); Humanizer (blader/humanizer); Orwell, Politics and the English Language (1946); GOV.UK style guide; 18F content guide; Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -1808,11 +1884,12 @@
    "category": "words",
    "name": "Use one name for one thing",
    "severity": "warn",
-   "dont": "Rotating synonyms for the same referent (the function, the helper, the utility, the method) to avoid repetition.",
-   "do": "Pick one name and keep it. Repetition is clearer than variety.",
+   "dont": "Rotating synonyms for the same referent (the function, the helper, the utility, the method) to avoid repetition, or a description in place of a name (\"the capital of Canada\" for Ottawa).",
+   "do": "Use the thing's own name, and keep it. Repetition is clearer than variety.",
    "rationale": "Readers assume a new word means a new thing. Synonym cycling makes them wonder whether you mean one object or several.",
    "detect": [
-    "The same referent called by two or more different nouns within a reply"
+    "The same referent called by two or more different nouns within a reply",
+    "A description that stands in for a name the reader knows"
    ],
    "patterns": [],
    "case_sensitive": false,
@@ -1841,7 +1918,7 @@
      "note": "Human-identified: CDC Simply Put: readers may think the two names are two diseases."
     }
    ],
-   "source": "Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev thread; Google developer documentation style guide; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Microsoft Writing Style Guide; Mailchimp Content Style Guide; CDC Simply Put",
+   "source": "Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev thread; Google developer documentation style guide; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Microsoft Writing Style Guide; Mailchimp Content Style Guide; CDC Simply Put; Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -2120,7 +2197,8 @@
    ],
    "patterns": [
     "\\b(?:calendar|footnote|whiteboard|spreadsheet|flowchart|solution|timebox|checklist|roadmap)\\s+(?:it|them)\\b",
-    "\\b(?:to|should|could|can|will|must|let's|please|I'll|we'll|you'll)\\s+(?:calendar|footnote|whiteboard|spreadsheet|flowchart|solution|timebox|checklist|roadmap)\\s+(?:the|this|that|these|those|your|our|a|an)\\b"
+    "\\b(?:to|should|could|can|will|must|let's|please|I'll|we'll|you'll)\\s+(?:calendar|footnote|whiteboard|spreadsheet|flowchart|solution|timebox|checklist|roadmap)\\s+(?:the|this|that|these|those|your|our|a|an)\\b",
+    "(?:^|[.!?]\\s+)(?:calendar|footnote|whiteboard|spreadsheet|flowchart|timebox|roadmap)\\s+(?:this|these)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -2138,7 +2216,7 @@
      "note": ""
     }
    ],
-   "source": "Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
+   "source": "Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -2146,14 +2224,15 @@
    "category": "words",
    "name": "Ask \"what does that mean?\" of every phrase",
    "severity": "warn",
-   "dont": "Phrases that sound right but have no literal meaning you can state: \"rent quietly covered\", \"his voice carried the scent of whiskey\", \"pores steeped in sugar and sadness\".",
+   "dont": "Phrases that sound right but have no literal meaning you can state: \"rent quietly covered\", \"his voice carried the scent of whiskey\", \"pores steeped in sugar and sadness\". Also ordinary words stretched past their usual meaning: \"the update speaks to the login bug\".",
    "do": "Stop at each phrase and ask what it means. If you can answer in plain words, write the answer instead. If the text doesn't give you an answer, ask the writer or cut the phrase. Don't invent a meaning.",
    "rationale": "Fluent text can hide a missing idea. Asking for the literal meaning shows whether there is one. A phrase that fails is a common sign of machine writing, but it isn't proof, because people write empty phrases too.",
    "detect": [
     "A subject that can't do what the verb says (a voice can't carry a smell)",
     "One verb shared by a physical thing and a feeling (\"steeped in sugar and sadness\")",
     "A mood word on an action that has no mood (\"quietly covered\")",
-    "A fragment that leaves out who did it (\"rent quietly covered\": by whom?)"
+    "A fragment that leaves out who did it (\"rent quietly covered\": by whom?)",
+    "An ordinary word used in a stretched sense (\"speaks to\" for \"fixes\")"
    ],
    "patterns": [],
    "case_sensitive": false,
@@ -2177,7 +2256,40 @@
      "note": "Human-identified: contributed by the project owner. Rewrite is ours, and its meaning is a guess."
     }
    ],
-   "source": "The \"what does that mean\" test, contributed by the project owner",
+   "source": "The \"what does that mean\" test, contributed by the project owner; Fifteen writing guidelines shared by the project owner (original author not recorded)",
+   "scan": "prose"
+  },
+  {
+   "id": "WORD-18",
+   "category": "words",
+   "name": "Keep terms of art",
+   "severity": "warn",
+   "dont": "A vague everyday word in place of the exact term that the field uses: \"test\" for a predicate in a WHERE clause, \"lock thing\" for a mutex.",
+   "do": "Use the established term. If the reader may not know it, explain it the first time.",
+   "rationale": "Plain language means words that the reader understands. An established term is often the clearest one, because it has one meaning and the reader can look it up.",
+   "detect": [
+    "A loose word for something that has a standard name in the field",
+    "A description used to avoid a technical term that the reader knows",
+    "A plain-word edit that changed the technical meaning"
+   ],
+   "patterns": [],
+   "case_sensitive": false,
+   "min_matches": 1,
+   "scope": "sentence",
+   "exceptions": "With readers outside the field, lead with the plain word and add the term only if they will need it.",
+   "examples": [
+    {
+     "bad": "The planner compares each test in the WHERE clause with the index.",
+     "better": "The planner compares each predicate in the WHERE clause with the index.",
+     "note": ""
+    },
+    {
+     "bad": "Put a lock thing around the counter so that two threads can't change it at once.",
+     "better": "Protect the counter with a mutex so that two threads can't change it at once.",
+     "note": ""
+    }
+   ],
+   "source": "Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {
@@ -3154,14 +3266,16 @@
   {
    "id": "FILL-11",
    "category": "filler",
-   "name": "Drop scaffolding transitions",
+   "name": "Drop empty transitions and keep the ones that carry logic",
    "severity": "warn",
    "dont": "Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, As mentioned above, Ultimately (to open a closing paragraph), In terms of, and \"Let's\" + verb as a transition (\"Let's look at\", \"Let's explore\").",
-   "do": "Let sentence order carry the connection. Use \"also\", \"so\", or \"but\" when you need a connector.",
+   "do": "Show how sentences relate with a word that says it: \"because\", \"but\", \"in contrast\", \"for example\". Use \"so\" or \"therefore\" only when the second claim follows from the first. Cut connectors that only announce another sentence.",
    "rationale": "Formal connectors make prose sound like a school essay, and antislop measured several of them as heavily over-used by LLMs.",
    "detect": [
     "Sentence-initial formal connector",
-    "'Let's' + verb that introduces the next section"
+    "'Let's' + verb that introduces the next section",
+    "Neighboring sentences linked by a cause, a contrast, or an example that no word points out",
+    "\"So\" or \"therefore\" before a claim that doesn't follow"
    ],
    "patterns": [
     "(?:^|[.!?]\\s+)(?:Moreover|Furthermore|In\\s+addition|Thus|Hence|That\\s+said|Ultimately|As\\s+(?:previously\\s+mentioned|(?:noted|mentioned|discussed|stated)\\s+(?:above|earlier|before|previously))),",
@@ -3189,7 +3303,7 @@
      "note": ""
     }
    ],
-   "source": "avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
+   "source": "avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)",
    "scan": "prose"
   },
   {

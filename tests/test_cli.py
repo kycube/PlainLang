@@ -90,6 +90,23 @@ class CLI(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn("ACT-04", rules(text))
 
+    def test_commands_objects_and_noun_verbs(self):
+        def rules(text):
+            return {f["rule"] for f in json.loads(run("check", "--json", "--fail-on", "none", "--text", text).stdout)["findings"]}
+        cases = [
+            ("CLR-22", "The PR doesn't land without your review.", "Do not land the PR without my review."),
+            ("CLR-22", "Nothing ships until the tests pass.", "The server rejects requests without a token."),
+            ("CLR-23", "Before you send, check the list.", "Before you send that message, check the list."),
+            ("CLR-23", "When you delete, the page reloads.", "Run the tests before you deploy."),
+            ("CLR-05", "You cannot log in without a token.", "Do not merge the PR without my review."),
+            ("WORD-16", "Calendar this.", "Add this to your calendar."),
+            ("ACT-04", "The cache ate the error.", "The cache returned an error."),
+        ]
+        for rid, bad, good in cases:
+            with self.subTest(rule=rid, bad=bad):
+                self.assertIn(rid, rules(bad))
+                self.assertNotIn(rid, rules(good))
+
     def test_explain_and_rules(self):
         self.assertIn("serial", run("explain", "FMT-14").stdout.lower())
         self.assertEqual(run("explain", "NOPE-1").returncode, 2)

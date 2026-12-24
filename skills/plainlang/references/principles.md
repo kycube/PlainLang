@@ -57,7 +57,7 @@ Readers expect context at the start of a sentence and emphasis at the end, and t
 
 **Caveat:** Gopen and Swan present these as expectations a writer can break for effect, not rules.
 
-**Rules:** CLR-02, CLR-03, WORD-04, ORD-07
+**Rules:** CLR-02, CLR-03, WORD-04, ORD-07, FILL-11
 
 **Sources:** [Gopen & Swan, The Science of Scientific Writing (1990)](https://wstomv.win.tue.nl/quotes/science-of-scientific-writing.html); Williams & Bizup, Style
 
@@ -75,7 +75,7 @@ Choose the everyday word your reader would use: buy, help, about, start.
 
 **Caveat:** The target is needless complexity. Precise technical terms are fine when the reader knows them or you define them.
 
-**Rules:** CLR-07, WORD-02, WORD-06, WORD-07, WORD-10, WORD-12
+**Rules:** CLR-07, WORD-02, WORD-06, WORD-07, WORD-10, WORD-12, WORD-18
 
 **Sources:** [Orwell, Politics and the English Language](https://en.wikipedia.org/wiki/Politics_and_the_English_Language); [GOV.UK clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/); [18F plain language](https://guides.18f.org/content-guide/our-approach/plain-language/); [Readability Guidelines: words to avoid](https://readabilityguidelines.netlify.com/clear-language/words-to-avoid/); [Federal Plain Language Guidelines: Use simple words and phrases (archived)](https://web.archive.org/web/2023/https://www.plainlanguage.gov/guidelines/words/use-simple-words-phrases/); [CDC Everyday Words](https://www.cdc.gov/other/pdf/EverydayWordsForPublicHealthCommunication.pdf)
 
@@ -150,7 +150,7 @@ Plain, literal English translates and survives non-native reading.
 - Choose words with one meaning: because, not since; after, not once (Microsoft, Mailchimp).
 - Controlled languages like ASD-STE100 go further: about 900 approved words, one meaning each.
 
-**Rules:** CLR-13, CLR-21, WORD-11, WORD-01, WORD-09
+**Rules:** CLR-13, CLR-21, WORD-11, WORD-01, WORD-09, CLR-23
 
 **Sources:** [Google: Write for a global audience](https://developers.google.com/style/translation); [Microsoft: Global writing tips](https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips); [Mailchimp: Writing for translation](https://styleguide.mailchimp.com/writing-for-translation/); [Simplified Technical English (Wikipedia)](https://en.wikipedia.org/wiki/Simplified_Technical_English)
 
@@ -207,7 +207,7 @@ Clear isn't enough if the reader can't act. Say what to do, how, and why it's wo
 
 **Evidence:** HHS cites self-efficacy, a person's belief they can succeed, as a strong predictor of health behavior; small steps and relatable stories build it.
 
-**Rules:** CLR-16, CLR-05, ORD-01
+**Rules:** CLR-16, CLR-05, ORD-01, CLR-22
 
 **Sources:** [CDC Clear Communication Index](https://www.cdc.gov/ccindex/tool); [HHS Health Literacy Online, Write](https://odphp.health.gov/healthliteracyonline/2016/write/); [CDC Simply Put](https://cdc.gov/health-literacy/pdf/Simply_Put.pdf)
 

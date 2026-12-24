@@ -113,7 +113,8 @@
    "CLR-02",
    "CLR-03",
    "WORD-04",
-   "ORD-07"
+   "ORD-07",
+   "FILL-11"
   ],
   "sources": [
    {
@@ -145,7 +146,8 @@
    "WORD-06",
    "WORD-07",
    "WORD-10",
-   "WORD-12"
+   "WORD-12",
+   "WORD-18"
   ],
   "sources": [
    {
@@ -332,7 +334,8 @@
    "CLR-21",
    "WORD-11",
    "WORD-01",
-   "WORD-09"
+   "WORD-09",
+   "CLR-23"
   ],
   "sources": [
    {
@@ -457,7 +460,8 @@
   "rule_ids": [
    "CLR-16",
    "CLR-05",
-   "ORD-01"
+   "ORD-01",
+   "CLR-22"
   ],
   "sources": [
    {

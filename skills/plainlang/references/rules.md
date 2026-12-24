@@ -84,7 +84,7 @@ Sources: Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GO
 - **Don't:** Negative and double-negative constructions the reader has to flip: "not uncommon", "may not ... unless", "no X other than", "persons other than ... may not".
 - **Do:** State what is true or what the reader can do.
 - **Why:** Each negation is a small logic step for the reader. Two in one sentence invite misreading.
-- **Exceptions:** Warnings that must stand out ("Do not unplug during the update") are fine. usability.gov 15:10: a negative can be clearer when a wrong step is likely or its consequences are serious. 'You should' is fine for genuine recommendations in technical advice; the HHS caution is about preaching to the reader.
+- **Exceptions:** Warnings that must stand out ("Do not unplug during the update") are fine. So are rules about approval ("Do not merge without my review"). usability.gov 15:10: a negative can be clearer when a wrong step is likely or its consequences are serious. 'You should' is fine for genuine recommendations in technical advice; the HHS caution is about preaching to the reader.
 - **Look for:** not + un-/in-/non- word; A negative plus 'unless', 'except', or 'other than' in one clause; Two negatives in one sentence; HHS 2.4: use 'don't' sparingly and avoid 'should', which reads as preachy
 
 | Don't write | Write instead |
@@ -93,7 +93,7 @@ Sources: Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); GO
 | This error is not uncommon when the cache is cold. | This error is common when the cache is cold. |
 | You cannot deploy without approval unless it's a hotfix. | You need approval to deploy, except for hotfixes. |
 
-Sources: SEC Plain English Handbook (1998); Williams & Bizup, Style; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Google developer documentation style guide; HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15
+Sources: SEC Plain English Handbook (1998); Williams & Bizup, Style; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Google developer documentation style guide; HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### CLR-06 Climb down the ladder of abstraction
 
@@ -138,7 +138,7 @@ Sources: Orwell, Politics and the English Language (1946); GOV.UK style guide; 1
 *warn, pattern*
 
 - **Don't:** Unexplained acronyms, internal codenames, and specialist terms used as if the reader knows them.
-- **Do:** Spell out an abbreviation at first use, with the short form in parentheses. Explain a specialist term in plain words the first time, or use the plain words instead.
+- **Do:** Spell out an abbreviation at first use, with the short form in parentheses. Keep a specialist term when it is the exact name for something, and explain it in plain words the first time.
 - **Why:** Undefined terms are the most visible symptom of the curse of knowledge. GOV.UK requires explaining specialist terms even for specialist audiences.
 - **Exceptions:** Abbreviations your reader uses daily (API, URL) don't need defining.
 - **Look for:** Three or more undefined acronyms in one sentence (pattern); any acronym not defined earlier (LLM check); Internal project names or ticket codes with no explanation; HHS 2.6: define a term in context the first time; don't rely on a glossary or hover text; Simply Put: for a familiar acronym write HIV (human immunodeficiency virus); for an unfamiliar one write sudden infant death syndrome (SIDS); usability.gov 15:4-15:5: use abbreviations only when much shorter and widely understood
@@ -149,7 +149,7 @@ Sources: Orwell, Politics and the English Language (1946); GOV.UK style guide; 1
 | ICSs will deliver their core purpose. | Integrated care systems (local NHS partnerships) will run local health services. |
 | Make sure DLQ depth stays low. | Make sure few messages pile up in the dead-letter queue (DLQ), where failed messages go. |
 
-Sources: GOV.UK style guide; Google developer documentation style guide; Pinker, The Sense of Style (2014); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; CDC Clear Communication Index
+Sources: GOV.UK style guide; Google developer documentation style guide; Pinker, The Sense of Style (2014); Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); HHS Health Literacy Online (2016); CDC Simply Put; Mailchimp Content Style Guide; Research-Based Web Design & Usability Guidelines (usability.gov), ch. 15; CDC Clear Communication Index; Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### CLR-09 Give an example for every abstract claim
 
@@ -374,6 +374,41 @@ Sources: Mailchimp Content Style Guide; Google developer documentation style gui
 
 Sources: Microsoft Writing Style Guide; Mailchimp Content Style Guide; CDC Simply Put
 
+### CLR-22 Write commands as commands
+
+*warn, pattern*
+
+- **Don't:** Rules and requests written as if they were facts: "The PR doesn't land without my review", "Secrets never go in the repo".
+- **Do:** Use the command form ("Do not merge the PR without my review") or "must" ("You must not merge the PR without my review"). Keep plain statements for facts.
+- **Why:** A sentence such as "The release doesn't ship on Friday" could be a rule, a prediction, or a report. The reader has to guess whether to act.
+- **Exceptions:** Statements of fact stay as statements: "The server rejects requests without a token." So does a promise about your own work: "I won't merge this without your review."
+- **Look for:** A present-tense statement that the reader is expected to obey; A sentence that could be a rule or a report of what happens now; "I do not" or "we do not" used to give someone else an order
+
+| Don't write | Write instead |
+|---|---|
+| The release doesn't ship without my approval. | Do not ship the release without my approval. |
+| Nothing merges until the tests pass. | You must not merge anything until the tests pass. |
+| Secrets never go in the repo. | Do not commit secrets to the repo. |
+
+Sources: Fifteen writing guidelines shared by the project owner (original author not recorded)
+
+### CLR-23 Give each verb its object
+
+*warn, pattern*
+
+- **Don't:** Verbs that need an object, left without one: "Before you send, check the list", "After you delete, restart the service".
+- **Do:** Say what the action applies to: "Before you send the email", "After you delete the old logs".
+- **Why:** Without the object, the reader has to work out what to send or delete. A wrong guess can be costly.
+- **Exceptions:** Some verbs commonly stand alone in their field: "Run the tests before you deploy", "before you merge". Leave them when there is only one thing they could apply to.
+- **Look for:** A verb such as send, delete, remove, or approve with nothing after it; An instruction that makes you ask "send what?"
+
+| Don't write | Write instead |
+|---|---|
+| Before you send, check the recipient list. | Before you send the email, check the recipient list. |
+| After you delete, restart the service. | After you delete the old logs, restart the service. |
+
+Sources: Fifteen writing guidelines shared by the project owner (original author not recorded)
+
 ## Actors and actions
 
 ### ACT-01 Make the actor the subject
@@ -446,7 +481,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 | The data tells us users prefer the old layout. | In the A/B test, 61% of users switched back to the old layout. |
 | What this settles. Nothing was wrong with CUDA. | The slowdown came from the kernel design. CUDA itself was fine. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### ACT-05 Use "is" and "has"
 
@@ -511,7 +546,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer
 - **Don't:** Categories, inflated verbs, and formal synonyms in place of the plain word: beverage retailer, compute substrate, utilize, leverage, facilitate, persistence layer, invocation site.
 - **Do:** Use the word a colleague would use: lemonade stand, GPU, use, help, the database, where it's called.
 - **Why:** The source names this as the AI-specific failure: word combinations no person would choose.
-- **Exceptions:** Use the formal term when it's the precise one and the reader knows it ("leverage" in finance).
+- **Exceptions:** Keep a term of art when it's the precise word ("predicate" in SQL, "leverage" in finance). See WORD-18.
 - **Look for:** Category word where the specific thing is known; Inflated verbs (utilize, leverage, facilitate, optimize, empower); GOV.UK: use the words your users search for ('lorry', not 'heavy goods vehicle')
 
 | Don't write | Write instead |
@@ -520,7 +555,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer
 | We leverage the persistence layer to facilitate session continuity. | We store sessions in Postgres so users stay logged in. |
 | I utilized the compute substrate more efficiently. | The job now uses the GPU more efficiently. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); Humanizer (blader/humanizer); Orwell, Politics and the English Language (1946); GOV.UK style guide; 18F content guide
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/Declaude); Humanizer (blader/humanizer); Orwell, Politics and the English Language (1946); GOV.UK style guide; 18F content guide; Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### WORD-03 Don't coin terms the reader hasn't seen
 
@@ -634,10 +669,10 @@ Sources: stop-slop (hardikpandya/stop-slop); Humanizer (blader/humanizer); avoid
 
 *warn, judgment*
 
-- **Don't:** Rotating synonyms for the same referent (the function, the helper, the utility, the method) to avoid repetition.
-- **Do:** Pick one name and keep it. Repetition is clearer than variety.
+- **Don't:** Rotating synonyms for the same referent (the function, the helper, the utility, the method) to avoid repetition, or a description in place of a name ("the capital of Canada" for Ottawa).
+- **Do:** Use the thing's own name, and keep it. Repetition is clearer than variety.
 - **Why:** Readers assume a new word means a new thing. Synonym cycling makes them wonder whether you mean one object or several.
-- **Look for:** The same referent called by two or more different nouns within a reply
+- **Look for:** The same referent called by two or more different nouns within a reply; A description that stands in for a name the reader knows
 
 | Don't write | Write instead |
 |---|---|
@@ -645,7 +680,7 @@ Sources: stop-slop (hardikpandya/stop-slop); Humanizer (blader/humanizer); avoid
 | The protagonist meets a stranger. Later, the hero returns home, where the young man finds a letter. | Anna meets a stranger. Later, Anna returns home and finds a letter. |
 | Restart the worker. Once the daemon is up, check that the process is healthy. | Restart the worker. After it starts, check that the worker is healthy. |
 
-Sources: Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev thread; Google developer documentation style guide; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Microsoft Writing Style Guide; Mailchimp Content Style Guide; CDC Simply Put
+Sources: Humanizer (blader/humanizer); zonderlabs.com/slop + x.com/zhizdev thread; Google developer documentation style guide; Federal Plain Language Guidelines (plainlanguage.gov / digital.gov); Microsoft Writing Style Guide; Mailchimp Content Style Guide; CDC Simply Put; Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### WORD-10 Don't use promotional language
 
@@ -769,17 +804,17 @@ Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to under
 | So yes — calendar it. | Yes, put it on your calendar. |
 | Let's whiteboard the migration first. | Let's sketch the migration on a whiteboard first. |
 
-Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
+Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ### WORD-17 Ask "what does that mean?" of every phrase
 
 *warn, judgment*
 
-- **Don't:** Phrases that sound right but have no literal meaning you can state: "rent quietly covered", "his voice carried the scent of whiskey", "pores steeped in sugar and sadness".
+- **Don't:** Phrases that sound right but have no literal meaning you can state: "rent quietly covered", "his voice carried the scent of whiskey", "pores steeped in sugar and sadness". Also ordinary words stretched past their usual meaning: "the update speaks to the login bug".
 - **Do:** Stop at each phrase and ask what it means. If you can answer in plain words, write the answer instead. If the text doesn't give you an answer, ask the writer or cut the phrase. Don't invent a meaning.
 - **Why:** Fluent text can hide a missing idea. Asking for the literal meaning shows whether there is one. A phrase that fails is a common sign of machine writing, but it isn't proof, because people write empty phrases too.
 - **Exceptions:** Familiar figures of speech pass, because readers know at once what they mean ("prices fell"). So does an image in fiction or poetry when you can say what it shows.
-- **Look for:** A subject that can't do what the verb says (a voice can't carry a smell); One verb shared by a physical thing and a feeling ("steeped in sugar and sadness"); A mood word on an action that has no mood ("quietly covered"); A fragment that leaves out who did it ("rent quietly covered": by whom?)
+- **Look for:** A subject that can't do what the verb says (a voice can't carry a smell); One verb shared by a physical thing and a feeling ("steeped in sugar and sadness"); A mood word on an action that has no mood ("quietly covered"); A fragment that leaves out who did it ("rent quietly covered": by whom?); An ordinary word used in a stretched sense ("speaks to" for "fixes")
 
 | Don't write | Write instead |
 |---|---|
@@ -787,7 +822,24 @@ Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to under
 | His voice carried the scent of whiskey. | His breath smelled of whiskey. |
 | Their pores were steeped in sugar and sadness. | They were sticky with syrup, and they were sad. |
 
-Sources: The "what does that mean" test, contributed by the project owner
+Sources: The "what does that mean" test, contributed by the project owner; Fifteen writing guidelines shared by the project owner (original author not recorded)
+
+### WORD-18 Keep terms of art
+
+*warn, judgment*
+
+- **Don't:** A vague everyday word in place of the exact term that the field uses: "test" for a predicate in a WHERE clause, "lock thing" for a mutex.
+- **Do:** Use the established term. If the reader may not know it, explain it the first time.
+- **Why:** Plain language means words that the reader understands. An established term is often the clearest one, because it has one meaning and the reader can look it up.
+- **Exceptions:** With readers outside the field, lead with the plain word and add the term only if they will need it.
+- **Look for:** A loose word for something that has a standard name in the field; A description used to avoid a technical term that the reader knows; A plain-word edit that changed the technical meaning
+
+| Don't write | Write instead |
+|---|---|
+| The planner compares each test in the WHERE clause with the index. | The planner compares each predicate in the WHERE clause with the index. |
+| Put a lock thing around the counter so that two threads can't change it at once. | Protect the counter with a mutex so that two threads can't change it at once. |
+
+Sources: Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ## Rhetorical templates
 
@@ -1147,15 +1199,15 @@ Sources: avoid-ai-writing (conorbronsdon); stop-slop (hardikpandya/stop-slop)
 
 Sources: avoid-ai-writing (conorbronsdon)
 
-### FILL-11 Drop scaffolding transitions
+### FILL-11 Drop empty transitions and keep the ones that carry logic
 
 *warn, pattern*
 
 - **Don't:** Essay connectors that add no logic: Moreover, Furthermore, Additionally, In addition, Thus, Hence, That said, On the other hand (with no first hand), As previously mentioned, As noted above, As mentioned above, Ultimately (to open a closing paragraph), In terms of, and "Let's" + verb as a transition ("Let's look at", "Let's explore").
-- **Do:** Let sentence order carry the connection. Use "also", "so", or "but" when you need a connector.
+- **Do:** Show how sentences relate with a word that says it: "because", "but", "in contrast", "for example". Use "so" or "therefore" only when the second claim follows from the first. Cut connectors that only announce another sentence.
 - **Why:** Formal connectors make prose sound like a school essay, and antislop measured several of them as heavily over-used by LLMs.
 - **Exceptions:** "Thus" is fine in math proofs.
-- **Look for:** Sentence-initial formal connector; 'Let's' + verb that introduces the next section
+- **Look for:** Sentence-initial formal connector; 'Let's' + verb that introduces the next section; Neighboring sentences linked by a cause, a contrast, or an example that no word points out; "So" or "therefore" before a claim that doesn't follow
 
 | Don't write | Write instead |
 |---|---|
@@ -1163,7 +1215,7 @@ Sources: avoid-ai-writing (conorbronsdon)
 | Let's take a closer look at the error. | The error comes from line 88, where config is undefined. |
 | In terms of performance, the new query is better. | The new query is 4x faster. |
 
-Sources: avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
+Sources: avoid-ai-writing (conorbronsdon); Antislop (sam-paech); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)
 
 ## Order, emphasis, and claims
 
