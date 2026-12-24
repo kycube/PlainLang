@@ -5,8 +5,8 @@ PlainLang is a skill that agents call to check and revise prose. It flags unclea
 It has three parts:
 
 - `skills/plainlang/scripts/plainlang.py` runs 91 rules against text and reports each hit with its line, rule, and fix. It uses only the Python standard library.
-- `skills/plainlang/data/rules.json` holds the rules. Each has a "don't write" and "write instead" pair, examples, exceptions, and sources.
-- `skills/plainlang/SKILL.md` tells the agent when to check, how to read the report, and how to revise without changing the meaning.
+- `skills/plainlang/data/rules.json` contains the rules. Each has a "don't write" and "write instead" pair, examples, exceptions, and sources.
+- `skills/plainlang/SKILL.md` has the agent's instructions: when to check, how to read the report, and how to revise without changing the meaning.
 
 ## Quick start
 

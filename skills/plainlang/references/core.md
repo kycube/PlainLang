@@ -14,7 +14,7 @@ These are the 22 rules that matter most. Use them when drafting, and as the chec
 
 ## Sentences
 
-6. **Make the actor the subject and the action the verb.** "I fixed the bug," not "The bug has been fixed." When the subject is a thing, give it a verb that fits a thing: "the function returns False," not "the function swallows the error." (ACT-01 to ACT-04)
+6. **Make the actor the subject and the action the verb.** "I fixed the bug," not "The bug has been fixed." When the subject is a thing, give it a verb that fits a thing: "the function returns False," not "the function swallows the error." Prefer the literal verb in small cases too: a file "contains" secrets rather than "holds" them, and a service "sends queries to" a database rather than "talks to" it. (ACT-01 to ACT-04)
 7. **One main point per sentence.** Aim for 25 words or fewer; split sentences with semicolons plus parentheticals. Semicolons are fine used sparingly. (ORD-02)
 8. **Start with what the reader knows; end with what's new.** Keep the verb close to its subject, and move long descriptions to the end or into their own sentence. (CLR-02)
 9. **Say it positively,** and put conditions before instructions: "If the cache is full, clear it." (CLR-05, CLR-03)

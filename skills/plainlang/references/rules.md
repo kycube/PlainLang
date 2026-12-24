@@ -469,11 +469,11 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 
 *error, pattern*
 
-- **Don't:** Abstract nouns or inanimate things doing human things: "this change ensures", "the data tells us", "the decision emerged", "a complaint becomes a fix", "the culture shifts", "that gives us a vehicle".
+- **Don't:** Abstract nouns or inanimate things doing human things: "this change ensures", "the data tells us", "the decision emerged", "a complaint becomes a fix", "the culture shifts", "that gives us a vehicle". Quieter forms count too when a literal verb is clearer: a file that "holds" secrets, a service that "talks to" a database, a parser that "knows about" lists.
 - **Do:** Name the concrete thing and what it does, or name the person who acted.
 - **Why:** False agency sounds like an action but says nothing checkable, and it avoids naming who did the work.
-- **Exceptions:** Standard technical phrasing is fine when literal ("the function returns null", "the test fails").
-- **Look for:** Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes); Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites)
+- **Exceptions:** Standard technical phrasing is fine when literal ("the function returns null", "the test fails"). So are established terms: a function expects an argument, a thread holds a lock, a process owns a file. For the quieter verbs, change them only when the literal verb is clearer.
+- **Look for:** Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes); Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites); A quieter human verb with a clearer literal one: a file contains secrets (not "holds"), a setting is in config.toml (not "lives in"), a service sends queries to the database (not "talks to"), a parser supports nested lists (not "knows about"), file order affects the result (not "the script cares about order"), the build passes (not "is happy"), the linter reports an error (not "complains")
 
 | Don't write | Write instead |
 |---|---|
@@ -496,7 +496,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/sto
 | Don't write | Write instead |
 |---|---|
 | Gallery 825 serves as the association's exhibition space. The gallery features four separate rooms. | Gallery 825 is the association's exhibition space. It has four rooms. |
-| The utils module serves as the central hub for shared helpers. | The utils module holds the shared helpers. |
+| The utils module serves as the central hub for shared helpers. | The utils module contains the shared helpers. |
 | The new release boasts improved startup time. | The new release starts about 30% faster. |
 
 Sources: Wikipedia: Signs of AI writing; Humanizer (blader/humanizer)

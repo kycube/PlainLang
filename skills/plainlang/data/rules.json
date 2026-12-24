@@ -1304,12 +1304,13 @@
    "category": "actors",
    "name": "Don't let abstractions act",
    "severity": "error",
-   "dont": "Abstract nouns or inanimate things doing human things: \"this change ensures\", \"the data tells us\", \"the decision emerged\", \"a complaint becomes a fix\", \"the culture shifts\", \"that gives us a vehicle\".",
+   "dont": "Abstract nouns or inanimate things doing human things: \"this change ensures\", \"the data tells us\", \"the decision emerged\", \"a complaint becomes a fix\", \"the culture shifts\", \"that gives us a vehicle\". Quieter forms count too when a literal verb is clearer: a file that \"holds\" secrets, a service that \"talks to\" a database, a parser that \"knows about\" lists.",
    "do": "Name the concrete thing and what it does, or name the person who acted.",
    "rationale": "False agency sounds like an action but says nothing checkable, and it avoids naming who did the work.",
    "detect": [
     "Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes)",
-    "Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites)"
+    "Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites)",
+    "A quieter human verb with a clearer literal one: a file contains secrets (not \"holds\"), a setting is in config.toml (not \"lives in\"), a service sends queries to the database (not \"talks to\"), a parser supports nested lists (not \"knows about\"), file order affects the result (not \"the script cares about order\"), the build passes (not \"is happy\"), the linter reports an error (not \"complains\")"
    ],
    "patterns": [
     "\\b(?:(?:this|that)(?:\\s+(?:change|fix|refactor|approach|design|update|PR|commit))?|the\\s+(?:change|fix|refactor|approach|design|data|evidence|result|update|work))\\s+(?:ensures|unlocks|enables|settles|surfaces|drives|buys|gives\\s+us|points\\s+to|tells\\s+us|speaks\\s+to|addresses)\\b",
@@ -1321,7 +1322,7 @@
    "case_sensitive": false,
    "min_matches": 1,
    "scope": "sentence",
-   "exceptions": "Standard technical phrasing is fine when literal (\"the function returns null\", \"the test fails\").",
+   "exceptions": "Standard technical phrasing is fine when literal (\"the function returns null\", \"the test fails\"). So are established terms: a function expects an argument, a thread holds a lock, a process owns a file. For the quieter verbs, change them only when the literal verb is clearer.",
    "examples": [
     {
      "bad": "This refactor unlocks a cleaner seam for future work.",
@@ -1352,6 +1353,11 @@
      "bad": "The docstring promises they're skipped.",
      "better": "According to the docstring, those paths are skipped.",
      "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
+    },
+    {
+     "bad": "The settings file holds the secrets, and the loader knows where to look.",
+     "better": "The settings file contains the secrets. The loader reads it from the project root.",
+     "note": "Judgment call: the checker doesn't flag these verbs."
     }
    ],
    "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Fifteen writing guidelines shared by the project owner (original author not recorded)",
@@ -1388,7 +1394,7 @@
     },
     {
      "bad": "The utils module serves as the central hub for shared helpers.",
-     "better": "The utils module holds the shared helpers.",
+     "better": "The utils module contains the shared helpers.",
      "note": ""
     },
     {
@@ -1489,7 +1495,7 @@
     },
     {
      "bad": "This is a label's awareness entry.",
-     "better": "This entry records which labels the model knows about.",
+     "better": "This entry lists the labels that are available to the model.",
      "note": "Source example. Meaning is a guess."
     },
     {
