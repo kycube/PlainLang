@@ -771,6 +771,24 @@ Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to under
 
 Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
+### WORD-17 Ask "what does that mean?" of every phrase
+
+*warn, judgment*
+
+- **Don't:** Phrases that sound right but have no literal meaning you can state: "rent quietly covered", "his voice carried the scent of whiskey", "pores steeped in sugar and sadness".
+- **Do:** Stop at each phrase and ask what it means. If you can answer in plain words, write the answer instead. If the text doesn't give you an answer, ask the writer or cut the phrase. Don't invent a meaning.
+- **Why:** Fluent text can hide a missing idea. Asking for the literal meaning shows whether there is one. A phrase that fails is a common sign of machine writing, but it isn't proof, because people write empty phrases too.
+- **Exceptions:** Familiar figures of speech pass, because readers know at once what they mean ("prices fell"). So does an image in fiction or poetry when you can say what it shows.
+- **Look for:** A subject that can't do what the verb says (a voice can't carry a smell); One verb shared by a physical thing and a feeling ("steeped in sugar and sadness"); A mood word on an action that has no mood ("quietly covered"); A fragment that leaves out who did it ("rent quietly covered": by whom?)
+
+| Don't write | Write instead |
+|---|---|
+| Rent quietly covered. | Her brother paid her rent and didn't tell anyone. |
+| His voice carried the scent of whiskey. | His breath smelled of whiskey. |
+| Their pores were steeped in sugar and sadness. | They were sticky with syrup, and they were sad. |
+
+Sources: The "what does that mean" test, contributed by the project owner
+
 ## Rhetorical templates
 
 ### TPL-01 State the point without a contrast setup

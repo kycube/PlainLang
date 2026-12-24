@@ -4,7 +4,7 @@ PlainLang is a skill that agents call to check and revise prose. It flags unclea
 
 It has three parts:
 
-- `skills/plainlang/scripts/plainlang.py` runs 87 rules against text and reports each hit with its line, rule, and fix. It uses only the Python standard library.
+- `skills/plainlang/scripts/plainlang.py` runs 88 rules against text and reports each hit with its line, rule, and fix. It uses only the Python standard library.
 - `skills/plainlang/data/rules.json` holds the rules. Each has a "don't write" and "write instead" pair, examples, exceptions, and sources.
 - `skills/plainlang/SKILL.md` tells the agent when to check, how to read the report, and how to revise without changing the meaning.
 
@@ -58,7 +58,7 @@ Rules fall into eight groups:
 
 ## Limits
 
-- The patterns are heuristics. Errors are usually worth fixing; warnings need judgment. Seven rules have no pattern and rely on the agent's review.
+- The patterns are heuristics. Errors are usually worth fixing; warnings need judgment. Eight rules have no pattern and rely on the agent's review.
 - The checker skips code, URLs, block quotes, and text in double quotes, so quoting a bad phrase to discuss it doesn't trigger a rule.
 - Readability scores in the report are prompts, not targets. They don't measure whether readers understand the text.
 - Inclusive and bias-free language is out of scope.

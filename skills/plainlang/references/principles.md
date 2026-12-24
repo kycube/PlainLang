@@ -104,7 +104,7 @@ Name the thing, the number, the person. Go down the ladder of abstraction.
 - Give an example for every abstract claim (Pinker).
 - Pinker's classic style: write as if pointing at something the reader can see.
 
-**Rules:** CLR-06, CLR-09, WORD-03, WORD-05, WORD-13
+**Rules:** CLR-06, CLR-09, WORD-03, WORD-05, WORD-13, WORD-17
 
 **Sources:** [SEC Plain English Handbook](https://www.sec.gov/pdf/handbook.pdf); [Pinker (APS Observer)](https://www.psychologicalscience.org/observer/the-curse-of-knowledge-pinker-describes-a-key-cause-of-bad-writing)
 
