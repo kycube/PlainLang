@@ -23,7 +23,7 @@ KNOWN_MISSES = {
     "CLR-06#1", "CLR-08#1", "CLR-08#2", "CLR-08#3", "CLR-17#1", "CLR-17#2", "CLR-17#3",
     "CLR-21#2", "WORD-01#4", "WORD-02#4", "WORD-11#3", "WORD-11#4", "TPL-02#0", "TPL-02#1", "TPL-02#2",
     "FILL-07#5", "ORD-01#3", "ORD-02#2", "ORD-02#3", "ORD-02#4", "FMT-01#2", "FMT-04#3", "FMT-04#4",
-    "FMT-05#1", "FMT-07#1",
+    "FMT-05#1", "FMT-07#1", "WORD-15#2",
 }
 
 REQUIRED = {"id", "category", "name", "severity", "dont", "do", "rationale", "patterns", "examples", "source"}

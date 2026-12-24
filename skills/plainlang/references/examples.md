@@ -393,3 +393,27 @@ Writing that people (editors, award juries, style-guide authors, researchers) si
 - **Rules:** FILL-07, CLR-07
 - **Source:** https://lawprose.org/lawprose-lesson-287-plague-wordiness/
 
+## X53 Bad: Clark, Martin & Mahowald, arXiv:2610.29162 (2026)
+
+- **Before:** I am writing to share my thoughts on the cell phone policy you are considering.
+- **After:** I am writing to share my thoughts on the cell phone policy that you are considering.
+- **Why:** The clause starts with no signal. Of the features in the study, a missing "that" was the most consistent across Claude models.
+- **Rules:** WORD-15
+- **Source:** https://arxiv.org/abs/2610.29162
+
+## X54 Bad: Clark, Martin & Mahowald, arXiv:2610.29162 (2026)
+
+- **Before:** The whole conversation is eating its own tail.
+- **After:** We keep coming back to the same question. (Meaning is a guess.)
+- **Why:** A conversation can't eat. The reader has to work out the literal claim.
+- **Rules:** ACT-04, WORD-05
+- **Source:** https://arxiv.org/abs/2610.29162
+
+## X55 Bad: Clark, Martin & Mahowald, arXiv:2610.29162 (2026)
+
+- **Before:** A lattice constructed with duplicate points, or a SymbolSet with colliding labels/names, can overwrite internal dictionary or attribute mappings.
+- **After:** Duplicate points in a lattice can overwrite its internal mappings. So can a SymbolSet with two labels or names that collide.
+- **Why:** Ten words come between "lattice" and its verb.
+- **Rules:** CLR-02
+- **Source:** https://arxiv.org/abs/2610.29162
+

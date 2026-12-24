@@ -111,10 +111,12 @@
    "detect": [
     "A long phrase (8+ words) between the subject and its verb",
     "A sentence whose first words are new to the reader while its last words repeat known material",
-    "Paragraphs where each sentence starts on a different topic"
+    "Paragraphs where each sentence starts on a different topic",
+    "A subject followed by \"who\", \"which\", or an -ing phrase that runs six or more words before the main verb"
    ],
    "patterns": [
-    "^(?:The|This|Our|Each|Every|A|An)\\s+(?:[\\w-]+\\s+){0,3}[\\w-]+,\\s+(?:[\\w'-]+\\s+){6,}[\\w'-]+,\\s+(?:is|are|was|were|has|have|\\w+ed|\\w+s)\\b"
+    "^(?:The|This|Our|Each|Every|A|An)\\s+(?:[\\w-]+\\s+){0,3}[\\w-]+,\\s+(?:[\\w'-]+\\s+){6,}[\\w'-]+,\\s+(?:is|are|was|were|has|have|\\w+ed|\\w+s)\\b",
+    "(?:^|(?<=[.!?] ))(?:The|A|An|Any|Each|Every)\\s+(?:[a-z-]+\\s+){1,3}(?:who|which|(?!(?:during|being|having|nothing|something|anything|everything|morning|evening|king|spring|string|thing|building|meeting|according|including|regarding|following)\\b)[a-z]{2,}ing)\\s+(?:(?!(?:is|are|was|were|has|have|had|can|could|will|would|should|may|might|must|does|did|do)\\b)[\\w'/-]+,?\\s+){6,25}(?<!you )(?<!they )(?<!it )(?<!he )(?<!we )(?<!she )(?<!that )(?<!and )(?<!who )(?:is|are|was|were|has|have|had|can|could|will|would|should|may|might|must|does|did|do)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -130,9 +132,14 @@
      "bad": "A new retry policy, which the platform team designed after last month's outage, is now the default.",
      "better": "Last month's outage led the platform team to design a new retry policy. That policy is now the default.",
      "note": ""
+    },
+    {
+     "bad": "The three tests covering the config loader after the path handling changed last week are failing.",
+     "better": "Three tests are failing. They cover the config loader, where the path handling changed last week.",
+     "note": ""
     }
    ],
-   "source": "Gopen & Swan, The Science of Scientific Writing (1990); Williams & Bizup, Style",
+   "source": "Gopen & Swan, The Science of Scientific Writing (1990); Williams & Bizup, Style; Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
    "scan": "prose"
   },
   {
@@ -1225,12 +1232,15 @@
    "do": "Name the concrete thing and what it does, or name the person who acted.",
    "rationale": "False agency sounds like an action but says nothing checkable, and it avoids naming who did the work.",
    "detect": [
-    "Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes)"
+    "Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes)",
+    "Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites)"
    ],
    "patterns": [
     "\\b(?:(?:this|that)(?:\\s+(?:change|fix|refactor|approach|design|update|PR|commit))?|the\\s+(?:change|fix|refactor|approach|design|data|evidence|result|update|work))\\s+(?:ensures|unlocks|enables|settles|surfaces|drives|buys|gives\\s+us|points\\s+to|tells\\s+us|speaks\\s+to|addresses)\\b",
     "\\b(?:the\\s+)?(?:data|numbers|market|culture|conversation|decision|complaint)\\s+(?:tells|shows us|rewards|shifts|emerges|emerged|moves toward|becomes|became)\\b",
-    "^What this (?:settles|means|tells us)\\b"
+    "^What this (?:settles|means|tells us)\\b",
+    "\\b(?:docstring|comment|function|method|test|code|script|check|rule|query|loop|parser|compiler|linter|config|flag|fix|patch|bug|change|commit|refactor|error|log|message|document|doc|report|paper|essay|chart|table|number|policy|plan|design|worksheet|song|story|conversation|chaos|idea|theory|argument|objection|assumption|asymmetry|constraint|approach|framework|pattern|fallback|guard|branch|cache|hook|wrapper|schema|API|library)s?\\s+(?:quietly\\s+|silently\\s+|happily\\s+|just\\s+|simply\\s+|never\\s+|also\\s+|then\\s+)?(?:swallow(?:s|ed)?|promise(?:s|d)?|forgets?|forgot|hopes?|hoped|bites?|eats?|begs?|(?:mis)?understands?|misunderstood|whispers?|screams?|shouts?|insists|pretends?|pretended|wants|believes|thinks|remembers|apologizes|is\\s+(?:eating|begging|lying))\\b",
+    "(?:[ ]{3,}|\\bthis\\s+)(?:quietly\\s+|silently\\s+|happily\\s+)?(?:swallows|promises|forgets|hopes|bites|eats|begs|misunderstands|insists|pretends)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1256,9 +1266,19 @@
      "bad": "Within a week, the complaint became a fix.",
      "better": "The team fixed it within a week of the complaint.",
      "note": "stop-slop example."
+    },
+    {
+     "bad": "`is_file()` swallows that and returns False.",
+     "better": "If the path can't be read, `is_file()` returns False instead of raising an error.",
+     "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
+    },
+    {
+     "bad": "The docstring promises they're skipped.",
+     "better": "According to the docstring, those paths are skipped.",
+     "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop)",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
    "scan": "prose"
   },
   {
@@ -1402,7 +1422,7 @@
      "note": "Human-identified: Microsoft Writing Style Guide, global writing tips."
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer); Google developer documentation style guide; Microsoft Writing Style Guide; ASD-STE100 Simplified Technical English (via Wikipedia)",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer); Google developer documentation style guide; Microsoft Writing Style Guide; ASD-STE100 Simplified Technical English (via Wikipedia); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
    "scan": "prose"
   },
   {
@@ -1466,13 +1486,16 @@
    "detect": [
     "A noun phrase introduced with 'the' as if already known",
     "Hyphenated coinages",
-    "Metaphor used as a technical term"
+    "Metaphor used as a technical term",
+    "A label the writer made up earlier in a long session and now uses as if the reader learned it too",
+    "Two familiar words in a pairing the reader has never seen (\"verified red\", \"gear trap\")"
    ],
    "patterns": [
     "\\b(?:warm|cold|hot|fat|thin)[- ](?:regime|CTA)\\b",
     "\\b\\w+-only\\s+knobs?\\b",
     "\\bthe\\s+(?:ruler|vehicle|floor|ceiling|lever|knob)\\b",
-    "\\blab-check(?:ed|ing)?\\b"
+    "\\blab-check(?:ed|ing)?\\b",
+    "\\bverif(?:y|ied)\\s+(?:red|green)\\b"
    ],
    "case_sensitive": false,
    "min_matches": 1,
@@ -1498,9 +1521,14 @@
      "bad": "Next: lab-check it on the H200.",
      "better": "Next, I'll test it on the H200.",
      "note": ""
+    },
+    {
+     "bad": "Every behavioral test was verified red against the original source.",
+     "better": "I ran every behavioral test on the original code, and each one failed, as it should.",
+     "note": "Human-identified: Clark, Martin & Mahowald (2026). The model used the phrase four times in one conversation. Rewrite is ours."
     }
    ],
-   "source": "zonderlabs.com/slop + x.com/zhizdev thread",
+   "source": "zonderlabs.com/slop + x.com/zhizdev thread; Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
    "scan": "prose"
   },
   {
@@ -2035,6 +2063,82 @@
     }
    ],
    "source": "avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)",
+   "scan": "prose"
+  },
+  {
+   "id": "WORD-15",
+   "category": "words",
+   "name": "Write the optional \"that\"",
+   "severity": "warn",
+   "dont": "Clauses with \"that\" left out, so a noun runs straight into a new subject: \"the two functions you asked about\", \"behavior the old code never reached\", \"I confirmed the fix works\".",
+   "do": "Write \"that\" after the noun or verb when a new subject follows. If the sentence then has several, split it or cut a clause.",
+   "rationale": "Without \"that\", the reader finds out late that a new clause has started and has to go back. In a 2026 study, all four Claude models left it out more often than paraphrases of the same text did, in chat, coding, and essays. In chat they did it about two to three times as often as the human comparison text.",
+   "detect": [
+    "A noun followed directly by a new subject and verb (\"a helper I wrote\")",
+    "A clause with a full noun phrase as its subject (\"behavior the old code never reached\"). The pattern only catches pronoun subjects, so look for these by hand.",
+    "A verb such as verify, confirm, check, or show followed by a clause (\"confirmed the fix works\")"
+   ],
+   "patterns": [
+    "\\b(?:the|a|an|any|every|each|no|some|this|these|those)\\s+(?:[a-z-]+\\s+){0,2}(?!(?:when|whenever|where|wherever|while|if|as|because|since|before|after|until|till|unless|that|which|who|whom|whose|what|whatever|how|why|and|or|nor|but|than|though|although|whether|so|like|here|there|time|times|way|day|moment|reason|year|week|minute|second|first|last|next|once|then|now|today|not|only|more|less|fact|case|of|in|on|at|to|for|with|from|by|is|are|was|were|has|have|had|can|could|will|would|should|do|does|did)\\b)[a-z-]+\\s+(?:I|you|he|she|we|they)(?:'(?:ve|d|ll|re|m))?\\s+(?!(?:want|wants|need|needs|have|has|had|like|use|get|see|say|said|think|know|themselves|yourself|myself|ourselves|to|and|or|in|of|on|the|a|an|with|without|for|from|at|by|as|when|if|how|what|that|who|this|these|those|all|some|more|not|into|about|up|out|over|through|now|your|my|our|their|his|her|its)\\b)[a-z]+\\b",
+    "\\b(?:verif(?:y|ies|ied)|confirm(?:s|ed)?|ensur(?:e|es|ed)|check(?:s|ed)?|assum(?:e|es|ed)|show(?:s|ed)?|not(?:e|es|ed)|promis(?:e|es|ed)|guarantee(?:s|d)?)\\s+(?:the|a|an|all|each|every|your|its|this|these)\\s+(?:[a-z-]+\\s+){1,3}?(?:is|are|was|were|has|have|had|can|could|will|would|should|works?|passes|pass|fails?|does|doesn't|didn't|isn't|aren't|won't|can't)\\b"
+   ],
+   "case_sensitive": false,
+   "min_matches": 2,
+   "scope": "text",
+   "exceptions": "Short, familiar clauses read well without it (\"the book I read\", \"the file you need\"). People leave \"that\" out too, so the checker only reports two or more.",
+   "examples": [
+    {
+     "bad": "The two functions you asked about share a helper I wrote last week.",
+     "better": "The two functions that you asked about share a helper that I wrote last week.",
+     "note": ""
+    },
+    {
+     "bad": "I confirmed the fix works. The three tests we added cover the path you reported.",
+     "better": "I confirmed that the fix works. The three new tests cover the path that you reported.",
+     "note": ""
+    },
+    {
+     "bad": "Three fail on the old code; the others check behaviour the old code never reached.",
+     "better": "Three tests fail on the old code. The others check behavior that the old code didn't reach.",
+     "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
+    }
+   ],
+   "source": "Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Microsoft Writing Style Guide; Mailchimp Content Style Guide",
+   "scan": "prose"
+  },
+  {
+   "id": "WORD-16",
+   "category": "words",
+   "name": "Use ordinary verbs, not nouns made into verbs",
+   "severity": "warn",
+   "dont": "Nouns pressed into service as verbs: \"calendar it\", \"footnote the risks\", \"whiteboard the plan\".",
+   "do": "Use the ordinary verb and keep the noun: put it on your calendar, add a footnote, sketch the plan on a whiteboard.",
+   "rationale": "The reader takes the word as a noun first, then has to reread the sentence. Most frontier models do this more than paraphrases of the same text. The evidence that they do it more than people is mixed.",
+   "detect": [
+    "A word the reader knows as a noun, followed by \"it\", \"them\", or \"the\"",
+    "A verb that a dictionary doesn't list, or that only one team uses"
+   ],
+   "patterns": [
+    "\\b(?:calendar|footnote|whiteboard|spreadsheet|flowchart|solution|timebox|checklist|roadmap)\\s+(?:it|them)\\b",
+    "\\b(?:to|should|could|can|will|must|let's|please|I'll|we'll|you'll)\\s+(?:calendar|footnote|whiteboard|spreadsheet|flowchart|solution|timebox|checklist|roadmap)\\s+(?:the|this|that|these|those|your|our|a|an)\\b"
+   ],
+   "case_sensitive": false,
+   "min_matches": 1,
+   "scope": "sentence",
+   "exceptions": "Established verbs are fine: email, schedule, test, mask, cache, \"stage a change\".",
+   "examples": [
+    {
+     "bad": "So yes — calendar it.",
+     "better": "Yes, put it on your calendar.",
+     "note": "Human-identified: Clark, Martin & Mahowald (2026). Rewrite is ours."
+    },
+    {
+     "bad": "Let's whiteboard the migration first.",
+     "better": "Let's sketch the migration on a whiteboard first.",
+     "note": ""
+    }
+   ],
+   "source": "Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)",
    "scan": "prose"
   },
   {

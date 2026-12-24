@@ -32,14 +32,15 @@ Sources: SEC Plain English Handbook (1998) (Buffett preface); Pinker, The Sense 
 - **Do:** Open each sentence with something the reader already knows (often from the previous sentence). Put the subject's verb right after it. Save the new or important part for the end, where readers put emphasis.
 - **Why:** Gopen and Swan showed readers expect context at the start of a sentence (topic position) and emphasis at the end (stress position). Williams calls this old-to-new cohesion.
 - **Exceptions:** Gopen and Swan call these reader expectations, not rules. Break them on purpose for effect.
-- **Look for:** A long phrase (8+ words) between the subject and its verb; A sentence whose first words are new to the reader while its last words repeat known material; Paragraphs where each sentence starts on a different topic
+- **Look for:** A long phrase (8+ words) between the subject and its verb; A sentence whose first words are new to the reader while its last words repeat known material; Paragraphs where each sentence starts on a different topic; A subject followed by "who", "which", or an -ing phrase that runs six or more words before the main verb
 
 | Don't write | Write instead |
 |---|---|
 | The enzyme, purified from bacterial cultures grown for three days under a modified protocol, increased the reaction rate. | We grew bacterial cultures for three days under an adjusted protocol and purified the enzyme. Adding it increased the reaction rate. |
 | A new retry policy, which the platform team designed after last month's outage, is now the default. | Last month's outage led the platform team to design a new retry policy. That policy is now the default. |
+| The three tests covering the config loader after the path handling changed last week are failing. | Three tests are failing. They cover the config loader, where the path handling changed last week. |
 
-Sources: Gopen & Swan, The Science of Scientific Writing (1990); Williams & Bizup, Style
+Sources: Gopen & Swan, The Science of Scientific Writing (1990); Williams & Bizup, Style; Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
 ### CLR-03 Put conditions before instructions
 
@@ -437,7 +438,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 - **Do:** Name the concrete thing and what it does, or name the person who acted.
 - **Why:** False agency sounds like an action but says nothing checkable, and it avoids naming who did the work.
 - **Exceptions:** Standard technical phrasing is fine when literal ("the function returns null", "the test fails").
-- **Look for:** Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes)
+- **Look for:** Subject is this/that/the change/fix/approach/data/result/decision/market/culture with a human verb (ensures, unlocks, tells, emerges, rewards, settles, becomes); Subject is a piece of code, a document, or a rule, with a verb that needs a mind or a body (swallows, promises, forgets, hopes, wants, bites)
 
 | Don't write | Write instead |
 |---|---|
@@ -445,7 +446,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 | The data tells us users prefer the old layout. | In the A/B test, 61% of users switched back to the old layout. |
 | What this settles. Nothing was wrong with CUDA. | The slowdown came from the kernel design. CUDA itself was fine. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop)
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; stop-slop (hardikpandya/stop-slop); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
 ### ACT-05 Use "is" and "has"
 
@@ -501,7 +502,7 @@ Sources: Wikipedia: Signs of AI writing
 | The length floor drops a block. | If a section is shorter than the minimum length, it gets removed. |
 | I added a vision-and-transcript pass. | I added a step that checks both the video frames and the transcript. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer); Google developer documentation style guide; Microsoft Writing Style Guide; ASD-STE100 Simplified Technical English (via Wikipedia)
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; Humanizer (blader/humanizer); Google developer documentation style guide; Microsoft Writing Style Guide; ASD-STE100 Simplified Technical English (via Wikipedia); Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
 ### WORD-02 Call things by their ordinary name
 
@@ -529,7 +530,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 - **Do:** Say the plain thing, or define the term once the first time you use it.
 - **Why:** Coined labels make sense to the writer, who has the context. The reader has to reverse-engineer them.
 - **Exceptions:** Fine when the term is defined in the same reply or is standard in the user's codebase.
-- **Look for:** A noun phrase introduced with 'the' as if already known; Hyphenated coinages; Metaphor used as a technical term
+- **Look for:** A noun phrase introduced with 'the' as if already known; Hyphenated coinages; Metaphor used as a technical term; A label the writer made up earlier in a long session and now uses as if the reader learned it too; Two familiar words in a pairing the reader has never seen ("verified red", "gear trap")
 
 | Don't write | Write instead |
 |---|---|
@@ -537,7 +538,7 @@ Sources: zonderlabs.com/slop + x.com/zhizdev thread; Declaude (danielrosehill/De
 | The first CUDA-only knobs already buy 3 to 5% on qkv. | Two settings that only CUDA exposes already make the qkv kernel 3% to 5% faster. |
 | The one remaining warm-regime gap is purely stage depth. | On repeated runs, one kernel is still slower. The cause is the number of pipeline stages. |
 
-Sources: zonderlabs.com/slop + x.com/zhizdev thread
+Sources: zonderlabs.com/slop + x.com/zhizdev thread; Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
 ### WORD-04 Make every pointer word resolvable
 
@@ -734,6 +735,41 @@ Sources: avoid-ai-writing (conorbronsdon)
 | Effortless, frictionless onboarding. | New users can import their data from a CSV in one step. |
 
 Sources: avoid-ai-writing (conorbronsdon); Boki, 148 AI words, phrases, and writing patterns to avoid (boki.io, 2026)
+
+### WORD-15 Write the optional "that"
+
+*warn, pattern*
+
+- **Don't:** Clauses with "that" left out, so a noun runs straight into a new subject: "the two functions you asked about", "behavior the old code never reached", "I confirmed the fix works".
+- **Do:** Write "that" after the noun or verb when a new subject follows. If the sentence then has several, split it or cut a clause.
+- **Why:** Without "that", the reader finds out late that a new clause has started and has to go back. In a 2026 study, all four Claude models left it out more often than paraphrases of the same text did, in chat, coding, and essays. In chat they did it about two to three times as often as the human comparison text.
+- **Exceptions:** Short, familiar clauses read well without it ("the book I read", "the file you need"). People leave "that" out too, so the checker only reports two or more.
+- **Look for:** A noun followed directly by a new subject and verb ("a helper I wrote"); A clause with a full noun phrase as its subject ("behavior the old code never reached"). The pattern only catches pronoun subjects, so look for these by hand.; A verb such as verify, confirm, check, or show followed by a clause ("confirmed the fix works")
+
+| Don't write | Write instead |
+|---|---|
+| The two functions you asked about share a helper I wrote last week. | The two functions that you asked about share a helper that I wrote last week. |
+| I confirmed the fix works. The three tests we added cover the path you reported. | I confirmed that the fix works. The three new tests cover the path that you reported. |
+| Three fail on the old code; the others check behaviour the old code never reached. | Three tests fail on the old code. The others check behavior that the old code didn't reach. |
+
+Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026); Microsoft Writing Style Guide; Mailchimp Content Style Guide
+
+### WORD-16 Use ordinary verbs, not nouns made into verbs
+
+*warn, pattern*
+
+- **Don't:** Nouns pressed into service as verbs: "calendar it", "footnote the risks", "whiteboard the plan".
+- **Do:** Use the ordinary verb and keep the noun: put it on your calendar, add a footnote, sketch the plan on a whiteboard.
+- **Why:** The reader takes the word as a noun first, then has to reread the sentence. Most frontier models do this more than paraphrases of the same text. The evidence that they do it more than people is mixed.
+- **Exceptions:** Established verbs are fine: email, schedule, test, mask, cache, "stage a change".
+- **Look for:** A word the reader knows as a noun, followed by "it", "them", or "the"; A verb that a dictionary doesn't list, or that only one team uses
+
+| Don't write | Write instead |
+|---|---|
+| So yes — calendar it. | Yes, put it on your calendar. |
+| Let's whiteboard the migration first. | Let's sketch the migration on a whiteboard first. |
+
+Sources: Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (arXiv:2610.29162, 2026)
 
 ## Rhetorical templates
 

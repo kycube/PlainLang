@@ -5,12 +5,12 @@ description: Check and revise prose for clarity and AI-writing tells (ClaudeSpea
 
 # PlainLang
 
-PlainLang checks text against 85 rules drawn from plain-language guidance (federal plain-language guidelines, SEC, GOV.UK, CDC, NIH, Williams, Pinker, Orwell, and Gopen & Swan) and from catalogs of AI-writing tells (Wikipedia's Signs of AI writing, Humanizer, stop-slop, avoid-ai-writing, Antislop). It can report problems or revise the text.
+PlainLang checks text against 87 rules drawn from plain-language guidance (federal plain-language guidelines, SEC, GOV.UK, CDC, NIH, Williams, Pinker, Orwell, and Gopen & Swan) and from catalogs of AI-writing tells (Wikipedia's Signs of AI writing, Humanizer, stop-slop, avoid-ai-writing, Antislop). It can report problems or revise the text.
 
 ## Files
 
 - `scripts/plainlang.py`: the checker. Python 3.9+, standard library only.
-- `references/core.md`: the 18 rules that matter most, plus revision ground rules. Read this every time.
+- `references/core.md`: the 19 rules that matter most, plus revision ground rules. Read this every time.
 - `references/rules.md`: every rule with examples. Read the entries for rules the checker flags, and for the judgment-only rules.
 - `references/principles.md`, `references/examples.md`: the evidence and human-identified examples behind the rules. Read only when asked why a rule exists.
 - `data/*.json`: machine-readable rules, principles, and examples.
@@ -35,7 +35,7 @@ PlainLang checks text against 85 rules drawn from plain-language guidance (feder
    - `summary.advice`: when it says to rewrite from the main point, don't patch word by word; restate the core message in one sentence and rebuild around it.
    - `metrics`: sentence length, paragraph length, em-dash count, and Flesch score. Treat them as prompts, not targets.
 4. **Review the judgment-only rules** listed in `summary.judgment_only_rules` against the text yourself, using `references/core.md`. The script can't check these (for example: give an example for every abstract claim, keep only what the reader needs).
-5. **Revise** only when asked to revise or edit, not just check. Follow the ground rules at the end of `core.md`. Keep every fact, number, link, and code block. Don't invent specifics or add claims.
+5. **Revise** only when asked to revise or edit, not just check. Follow the ground rules at the end of `core.md`. Keep every fact, number, link, and code block. Don't invent specifics or add claims. When asked to tighten or shorten, cut whole points and leave the remaining sentences complete.
 6. **Re-run the checker** on the revision. Repeat until there are no errors and every remaining warning is a deliberate choice.
 
 ## Reporting back

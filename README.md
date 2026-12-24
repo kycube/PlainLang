@@ -4,7 +4,7 @@ PlainLang is a skill that agents call to check and revise prose. It flags unclea
 
 It has three parts:
 
-- `skills/plainlang/scripts/plainlang.py` runs 85 rules against text and reports each hit with its line, rule, and fix. It uses only the Python standard library.
+- `skills/plainlang/scripts/plainlang.py` runs 87 rules against text and reports each hit with its line, rule, and fix. It uses only the Python standard library.
 - `skills/plainlang/data/rules.json` holds the rules. Each has a "don't write" and "write instead" pair, examples, exceptions, and sources.
 - `skills/plainlang/SKILL.md` tells the agent when to check, how to read the report, and how to revise without changing the meaning.
 
@@ -39,7 +39,7 @@ The rules come from two kinds of sources.
 
 Plain-language guidance tells writers what to do. PlainLang draws on the federal plain-language guidelines, the SEC Plain English Handbook, GOV.UK, CDC's Clear Communication Index and Simply Put, NIH's Clear & Simple, HHS Health Literacy Online, the Microsoft, Google, and Mailchimp style guides, and the work of Williams, Pinker, Orwell, Zinsser, Flesch, and Gopen & Swan.
 
-Catalogs of AI-writing tells say what to avoid. These include Wikipedia's Signs of AI writing, Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, Boki's phrase list, and the Antislop research. Zhizhuo Zhou's study of unclear Claude Code replies adds more.
+Catalogs of AI-writing tells say what to avoid. These include Wikipedia's Signs of AI writing, Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, Boki's phrase list, and the Antislop research. Zhizhuo Zhou's study of unclear Claude Code replies adds more. So does a 2026 study by Clark and colleagues of sentence features linked to reading difficulty.
 
 Rules fall into eight groups:
 
@@ -54,7 +54,7 @@ Rules fall into eight groups:
 | Formatting and output | FMT | Structure, emphasis, punctuation, placeholders |
 | Fiction | FIC | Stock phrases and names (opt-in) |
 
-`skills/plainlang/references/principles.md` explains why each group exists, with the research behind it. `skills/plainlang/references/examples.md` collects 50 examples that editors, award juries, and researchers singled out as good or bad.
+`skills/plainlang/references/principles.md` explains why each group exists, with the research behind it. `skills/plainlang/references/examples.md` collects 53 examples that editors, award juries, and researchers singled out as good or bad.
 
 ## Limits
 

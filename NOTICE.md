@@ -26,6 +26,6 @@ PlainLang's code and its rule text are MIT-licensed (see LICENSE). The rules quo
 
 ## Quoted briefly for commentary
 
-Short excerpts and paraphrases from: Plain English Campaign (Golden Bull awards and examples), Center for Plain Language (ClearMark and WonderMark awards), Nielsen and Morkes (NN/g, 1997), Joseph Kimble, Bryan Garner (LawProse), Helen Sword (New York Times, 2012), Steven Pinker, George Orwell, William Zinsser, Rudolf Flesch, Gopen & Swan, Joseph Williams, Daniel Oppenheimer, Caroline Jarrett, Zhizhuo Zhou (zonderlabs.com), and the AI-writing projects Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, and Antislop.
+Short excerpts and paraphrases from: Plain English Campaign (Golden Bull awards and examples), Center for Plain Language (ClearMark and WonderMark awards), Nielsen and Morkes (NN/g, 1997), Joseph Kimble, Bryan Garner (LawProse), Helen Sword (New York Times, 2012), Steven Pinker, George Orwell, William Zinsser, Rudolf Flesch, Gopen & Swan, Joseph Williams, Daniel Oppenheimer, Caroline Jarrett, Zhizhuo Zhou (zonderlabs.com), Clark, Martin, and Mahowald (arXiv:2610.29162), and the AI-writing projects Humanizer, Declaude, stop-slop, no-ai-slop, avoid-ai-writing, and Antislop.
 
 Each rule's `source` field and each example's `identified_by` and `source_url` fields name the specific source.

@@ -258,3 +258,20 @@ A checklist makes clarity reviewable. CDC's Clear Communication Index is a resea
 
 **Sources:** [CDC Clear Communication Index user guide](https://Cdc.gov/ccindex/pdf/clear-communication-user-guide.pdf)
 
+## P18 Cut points, not the words that hold a sentence together
+
+Text gets shorter in two ways. Cutting a point saves the reader work. Squeezing words out of a sentence adds work.
+
+- To shorten a text, remove whole points. Keep the sentences that stay complete.
+- Write "that" when a new subject follows.
+- Give human verbs to people. Say what a thing literally does.
+- Replace labels made up during a long session with a description.
+
+**Evidence:** Clark, Martin, and Mahowald (2026) compared nine current models with human writing and with paraphrases of the models' own text. All four Claude models left out "that" more than the paraphrases did in every setting. In essays, they gave human verbs to things about four times as often as students did. When the authors trained a small model with a penalty for length, it dropped "that" even in sentence types it hadn't practiced.
+
+**Caveat:** The authors counted features that earlier studies link to reading difficulty. They didn't test readers. The human comparison for human verbs and unusual word pairs uses student essays only, and the length-penalty experiment used one small model on a one-sentence task. Advice to cut points instead of words is our inference.
+
+**Rules:** WORD-15, ACT-04, WORD-03, CLR-02, WORD-16, WORD-11, CLR-15
+
+**Sources:** [Clark, Martin & Mahowald, Why is AI-generated language so hard to understand? (2026)](https://arxiv.org/abs/2610.29162)
+

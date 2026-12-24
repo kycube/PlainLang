@@ -742,5 +742,48 @@
   "verbatim": false,
   "why": "Garner estimates a line edit can cut a typical brief or contract by about 25% without changing its meaning.",
   "year": ""
+ },
+ {
+  "id": "X53",
+  "identified_by": "Clark, Martin & Mahowald, arXiv:2610.29162",
+  "kind": "bad",
+  "rewrite": "I am writing to share my thoughts on the cell phone policy that you are considering.",
+  "rule_ids": [
+   "WORD-15"
+  ],
+  "source_url": "https://arxiv.org/abs/2610.29162",
+  "text": "I am writing to share my thoughts on the cell phone policy you are considering.",
+  "verbatim": true,
+  "why": "The clause starts with no signal. Of the features in the study, a missing \"that\" was the most consistent across Claude models.",
+  "year": "2026"
+ },
+ {
+  "id": "X54",
+  "identified_by": "Clark, Martin & Mahowald, arXiv:2610.29162",
+  "kind": "bad",
+  "rewrite": "We keep coming back to the same question. (Meaning is a guess.)",
+  "rule_ids": [
+   "ACT-04",
+   "WORD-05"
+  ],
+  "source_url": "https://arxiv.org/abs/2610.29162",
+  "text": "The whole conversation is eating its own tail.",
+  "verbatim": true,
+  "why": "A conversation can't eat. The reader has to work out the literal claim.",
+  "year": "2026"
+ },
+ {
+  "id": "X55",
+  "identified_by": "Clark, Martin & Mahowald, arXiv:2610.29162",
+  "kind": "bad",
+  "rewrite": "Duplicate points in a lattice can overwrite its internal mappings. So can a SymbolSet with two labels or names that collide.",
+  "rule_ids": [
+   "CLR-02"
+  ],
+  "source_url": "https://arxiv.org/abs/2610.29162",
+  "text": "A lattice constructed with duplicate points, or a SymbolSet with colliding labels/names, can overwrite internal dictionary or attribute mappings.",
+  "verbatim": true,
+  "why": "Ten words come between \"lattice\" and its verb.",
+  "year": "2026"
  }
 ]

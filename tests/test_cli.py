@@ -68,6 +68,18 @@ class CLI(unittest.TestCase):
         self.assertEqual(found["FILL-01"]["match"], "Here’s the thing")
         self.assertEqual(found["TPL-09"]["column"], 19)
 
+    def test_optional_that_needs_two_hits(self):
+        one = json.loads(run("check", "--json", "--fail-on", "none", "--text", "The helper we added is small.").stdout)
+        two = json.loads(run("check", "--json", "--fail-on", "none", "--text", "The helper we added calls the function you wrote.").stdout)
+        self.assertNotIn("WORD-15", {f["rule"] for f in one["findings"]})
+        self.assertIn("WORD-15", {f["rule"] for f in two["findings"]})
+
+    def test_code_span_as_subject(self):
+        bad = json.loads(run("check", "--json", "--fail-on", "none", "--text", "`is_file()` swallows the error.").stdout)
+        good = json.loads(run("check", "--json", "--fail-on", "none", "--text", "`is_file()` returns False.").stdout)
+        self.assertIn("ACT-04", {f["rule"] for f in bad["findings"]})
+        self.assertNotIn("ACT-04", {f["rule"] for f in good["findings"]})
+
     def test_explain_and_rules(self):
         self.assertIn("serial", run("explain", "FMT-14").stdout.lower())
         self.assertEqual(run("explain", "NOPE-1").returncode, 2)
