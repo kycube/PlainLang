@@ -80,6 +80,16 @@ class CLI(unittest.TestCase):
         self.assertIn("ACT-04", {f["rule"] for f in bad["findings"]})
         self.assertNotIn("ACT-04", {f["rule"] for f in good["findings"]})
 
+    def test_promises_as_noun_and_verb(self):
+        def rules(text):
+            return {f["rule"] for f in json.loads(run("check", "--json", "--fail-on", "none", "--text", text).stdout)["findings"]}
+        for text in ("Unhandled `fetch()` promises are logged.", "Await all API promises before exiting.", "The test promise rejects."):
+            with self.subTest(text=text):
+                self.assertNotIn("ACT-04", rules(text))
+        for text in ("The docstring promises they're skipped.", "`load()` promises that the file exists.", "The docs promise a list."):
+            with self.subTest(text=text):
+                self.assertIn("ACT-04", rules(text))
+
     def test_explain_and_rules(self):
         self.assertIn("serial", run("explain", "FMT-14").stdout.lower())
         self.assertEqual(run("explain", "NOPE-1").returncode, 2)
